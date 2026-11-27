@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Rotisería cinética</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#15151a;color:#fff;position:relative}
+.band{position:absolute;left:-10%;width:120%;display:flex;white-space:nowrap;pointer-events:none}
+.b1{top:120px;transform:rotate(-7deg);background:#e8262c;padding:14px 0}
+.b2{top:300px;transform:rotate(-7deg);border-top:1px solid #2a2a32;border-bottom:1px solid #2a2a32;padding:26px 0;background:#101014}
+.b3{top:640px;transform:rotate(-7deg);padding:12px 0}
+.track{display:inline-block;font-family:'Poppins',sans-serif;font-weight:700;letter-spacing:.02em}
+.b1 .track{font-size:38px;color:#fff;animation:desliza 26s linear infinite}
+.b2 .track{font-size:96px;color:transparent;-webkit-text-stroke:2px #3a3a44;animation:desliza 40s linear infinite reverse}
+.b3 .track{font-size:30px;color:#e8262c;animation:desliza 20s linear infinite}
+@keyframes desliza{to{transform:translateX(-50%)}}
+.brand{position:absolute;top:56px;left:72px;display:flex;align-items:center;gap:14px;z-index:2}
+.logo{width:48px;height:48px;border-radius:14px;background:#fff;color:#e8262c;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:800}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.door{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:22px}
+.panel{width:400px;background:#fff;border-radius:20px;padding:34px;color:#15151a;box-shadow:0 40px 90px rgba(0,0,0,.6);
+  animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.panel h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600}
+.panel .sub{font-size:11.5px;color:#a3a3ad;margin:4px 0 22px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#7c7c88;margin-bottom:14px}
+.field input{height:46px;border:1px solid #e7e7ec;border-radius:12px;padding:0 13px;background:#fbfbfd;font-size:13px;outline:none}
+.btn{width:100%;height:46px;border:0;border-radius:999px;background:#15151a;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600}
+.foot{margin-top:16px;font-size:10.5px;color:#a3a3ad;text-align:center}
+.addr{color:#8a8a94;font-size:11px;letter-spacing:.1em;background:rgba(21,21,26,.7);padding:8px 16px;border-radius:999px}
+</style>
+</head>
+<body>
+<div class="band b1"><span class="track">VENTAS · COCINA · DELIVERY · CAJA · INVENTARIO · REPORTES · VENTAS · COCINA · DELIVERY · CAJA · INVENTARIO · REPORTES ·&nbsp;</span></div>
+<div class="band b2"><span class="track">FRATELLI'S · FRATELLI'S · FRATELLI'S · FRATELLI'S · FRATELLI'S · FRATELLI'S ·&nbsp;</span></div>
+<div class="band b3"><span class="track">POLLO A LA BRASA · CHICHA MORADA · PAPAS FRITAS · SALCHIPAPA ·&nbsp;</span></div>
+<div class="brand">
+  <div class="logo">F</div>
+  <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+</div>
+<div class="door">
+  <div class="panel">
+    <h2>Ingresa al sistema</h2>
+    <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+    <label class="field">Usuario o correo
+      <input type="text" value="maick o tu@fratellis.pe" readonly>
+    </label>
+    <label class="field">Contraseña
+      <input type="password" value="••••••••" readonly>
+    </label>
+    <button class="btn">Ingresar</button>
+    <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+  </div>
+  <div class="addr">AV. FERROCARRIL N° 973 · EL TAMBO, HUANCAYO</div>
+</div>
+</body>
+</html>

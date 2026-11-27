@@ -13,7 +13,7 @@
     </button>
     <button type="button" class="dark-link" (click)="cambiarTab('entradas')">
       <app-icon name="download" [size]="15" />
-      Registrar entrada
+      Ver entradas
     </button>
   </div>
 
@@ -274,7 +274,7 @@
                       Cancelar
                     </button>
                   } @else if (orden.estado === 'cancelada') {
-                    <span class="insumo__meta" [title]="orden.motivoCancelacion ?? ''">Anulada</span>
+                    <span class="insumo__meta" [title]="orden.motivoCancelacion ?? ''">Cancelada</span>
                   }
                 </div>
               </div>
@@ -582,7 +582,6 @@
 
           <div class="totales">
             <div><span>Subtotal</span><strong>{{ moneda(subtotalManual()) }}</strong></div>
-            <div><span>IGV (18%)</span><strong>{{ moneda(igvManual()) }}</strong></div>
             <div class="totales__fuerte">
               <span>Total</span><strong>{{ moneda(totalManual()) }}</strong>
             </div>
@@ -594,7 +593,7 @@
               <span class="orden__cur">S/</span>
               <strong>{{ numero(totalManual()) }}</strong>
             </div>
-            <span class="orden__hint">Incluye IGV · precios capturados por el usuario</span>
+            <span class="orden__hint">Total de la compra · precios capturados por el usuario</span>
           </div>
 
           <span class="orden__grow"></span>
@@ -613,7 +612,7 @@
             La compra queda como orden enviada hasta registrar la entrada de mercadería.
           </p>
         </div>
-      } @else {
+      } @else if (tab() === 'sugerencia') {
       <div class="orden">
         <header class="orden__head">
           <h2>Orden de compra</h2>
@@ -668,7 +667,6 @@
 
         <div class="totales">
           <div><span>Subtotal</span><strong>{{ moneda(subtotal()) }}</strong></div>
-          <div><span>IGV (18%)</span><strong>{{ moneda(igv()) }}</strong></div>
           <div class="totales__fuerte"><span>Total</span><strong>{{ moneda(total()) }}</strong></div>
         </div>
 
@@ -678,7 +676,7 @@
             <span class="orden__cur">S/</span>
             <strong>{{ numero(total()) }}</strong>
           </div>
-          <span class="orden__hint">Incluye IGV · precios de lista del proveedor</span>
+          <span class="orden__hint">Total de la orden · precios de lista del proveedor</span>
         </div>
 
         <span class="orden__divider"></span>

@@ -191,6 +191,7 @@ export class ActivosPage {
   readonly fGarantia = signal<string>('12');
   readonly fObservaciones = signal<string>('');
   readonly fEstado = signal<EstadoActivo>('activo');
+  readonly fMotivoBaja = signal<string>('');
   readonly fImagenUrl = signal<string | null>(null);
 
   readonly mTipo = signal<TipoMantenimiento>('preventivo');
@@ -421,6 +422,7 @@ export class ActivosPage {
     this.fGarantia.set('12');
     this.fObservaciones.set('');
     this.fEstado.set('activo');
+    this.fMotivoBaja.set('');
     this.fImagenUrl.set(null);
   }
 
@@ -440,6 +442,7 @@ export class ActivosPage {
     this.fGarantia.set(String(activo.garantiaMeses ?? 12));
     this.fObservaciones.set(activo.observaciones ?? '');
     this.fEstado.set(activo.estado);
+    this.fMotivoBaja.set(activo.motivoBaja ?? '');
     this.fImagenUrl.set(activo.imagenUrl ?? null);
   }
 
@@ -495,11 +498,22 @@ export class ActivosPage {
 
   elegirEstado(estado: EstadoActivo): void {
     this.fEstado.set(estado);
+    if (estado !== 'dado_de_baja') {
+      this.fMotivoBaja.set('');
+    }
+  }
+
+  onMotivoBaja(event: Event): void {
+    this.fMotivoBaja.set((event.target as HTMLTextAreaElement).value);
   }
 
   async guardarActivo(): Promise<void> {
     if (!this.formularioValido()) {
       this.avisar('Completa nombre, costo, vida útil y fecha del activo', true);
+      return;
+    }
+    if (this.fEstado() === 'dado_de_baja' && this.fMotivoBaja().trim().length < 5) {
+      this.avisar('Explica el motivo de la baja (mínimo 5 caracteres).', true);
       return;
     }
     const entrada: ActivoEntrada = {
@@ -514,6 +528,7 @@ export class ActivosPage {
       garantiaMeses: Math.max(0, Number(this.fGarantia()) || 0),
       observaciones: this.fObservaciones().trim() || undefined,
       imagenUrl: this.fImagenUrl() ?? undefined,
+      motivoBaja: this.fEstado() === 'dado_de_baja' ? this.fMotivoBaja().trim() : undefined,
     };
 
     const editando = this.seleccionadoId();

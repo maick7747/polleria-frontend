@@ -26,7 +26,11 @@
             <h2>Pedido observado</h2>
             <span class="pill">{{ pedido()?.numero ?? '—' }}</span>
           </div>
-          <span class="pill pill--danger">Queja registrada</span>
+          @if (quejaDelPedido()) {
+            <span class="pill pill--danger">Queja registrada</span>
+          } @else {
+            <span class="pill">Nueva queja</span>
+          }
         </header>
 
         @if (devolucionEnEdicion(); as pendiente) {
@@ -119,43 +123,51 @@
             }
           </div>
 
-          <span class="campo__label">Solución aplicada</span>
-          <div class="soluciones" role="radiogroup" aria-label="Solución aplicada">
-            @for (s of soluciones; track s.id) {
-              <button
-                type="button"
-                class="solucion"
-                role="radio"
-                [attr.aria-checked]="solucion() === s.id"
-                [class.is-sel]="solucion() === s.id"
-                (click)="elegirSolucion(s.id)"
-              >
-                <span class="solucion__radio"><span class="solucion__dot"></span></span>
-                <span class="solucion__info">
-                  <span class="solucion__title">{{ s.titulo }}</span>
-                  <span class="solucion__desc">{{ s.descripcion }}</span>
-                </span>
-                @if (s.id === 'reembolso_parcial') {
-                  <span class="solucion__monto">
-                    <span>S/</span>
-                    <input
-                      type="number"
-                      min="0"
-                      step="0.5"
-                      inputmode="decimal"
-                      aria-label="Monto del reembolso parcial"
-                      [value]="montoParcial()"
-                      (input)="onMontoParcial($event)"
-                    />
+          @if (devolucionEnEdicion()) {
+            <span class="campo__label">Solución aplicada</span>
+            <div class="soluciones" role="radiogroup" aria-label="Solución aplicada">
+              @for (s of soluciones; track s.id) {
+                <button
+                  type="button"
+                  class="solucion"
+                  role="radio"
+                  [attr.aria-checked]="solucion() === s.id"
+                  [class.is-sel]="solucion() === s.id"
+                  (click)="elegirSolucion(s.id)"
+                >
+                  <span class="solucion__radio"><span class="solucion__dot"></span></span>
+                  <span class="solucion__info">
+                    <span class="solucion__title">{{ s.titulo }}</span>
+                    <span class="solucion__desc">{{ s.descripcion }}</span>
                   </span>
-                } @else {
-                  <span class="solucion__monto">
-                    {{ s.id === 'reembolso_total' ? moneda(total()) : moneda(0) }}
-                  </span>
-                }
-              </button>
-            }
-          </div>
+                  @if (s.id === 'reembolso_parcial') {
+                    <span class="solucion__monto">
+                      <span>S/</span>
+                      <input
+                        type="number"
+                        min="0"
+                        step="0.5"
+                        inputmode="decimal"
+                        aria-label="Monto del reembolso parcial"
+                        [value]="montoParcial()"
+                        (input)="onMontoParcial($event)"
+                      />
+                    </span>
+                  } @else {
+                    <span class="solucion__monto">
+                      {{ s.id === 'reembolso_total' ? moneda(total()) : moneda(0) }}
+                    </span>
+                  }
+                </button>
+              }
+            </div>
+          } @else {
+            <div class="nota">
+              <app-icon name="warning-circle" [size]="13" />
+              Registra la queja primero. La solución (re-preparar, corregir o reembolsar) se
+              aprueba después desde la lista de devoluciones pendientes.
+            </div>
+          }
         </div>
 
         <div class="nota">
@@ -169,40 +181,50 @@
       <div class="resolver__inner">
         <header class="resolver__head">
           <span class="resolver__bar"></span>
-          <h2>{{ devolucionEnEdicion() ? 'Aprobar devolución' : 'Resolver' }}</h2>
+          <h2>{{ devolucionEnEdicion() ? 'Aprobar devolución' : 'Registrar devolución' }}</h2>
           <span class="resolver__pill">DV-{{ devolucionCodigo() }}</span>
         </header>
 
-        <div class="resolver__block">
-          <span class="resolver__label">Solución seleccionada</span>
-          <strong class="resolver__title">{{ tituloSolucion() }}</strong>
-          <span class="resolver__hint">{{ descripcionSolucion() }}</span>
-        </div>
+        @if (devolucionEnEdicion()) {
+          <div class="resolver__block">
+            <span class="resolver__label">Solución seleccionada</span>
+            <strong class="resolver__title">{{ tituloSolucion() }}</strong>
+            <span class="resolver__hint">{{ descripcionSolucion() }}</span>
+          </div>
 
-        <span class="resolver__sep"></span>
+          <span class="resolver__sep"></span>
 
-        <div class="resolver__row">
-          <span>Impacto en KDS</span>
-          <strong [class.resolver__warn]="solucion() === 're_preparar'">
-            {{ solucion() === 're_preparar' ? 'Prioritario · 30 min' : 'Normal' }}
-          </strong>
-        </div>
-        <div class="resolver__row">
-          <span>Costo asumido</span>
-          <strong>{{ moneda(montoSolucion()) }}</strong>
-        </div>
-        <div class="resolver__row">
-          <span>Stock</span>
-          <strong>{{ esReembolso() ? 'Reversa automática' : 'Sin reversa' }}</strong>
-        </div>
-        <div class="resolver__row">
-          <span>Comprobante</span>
-          <strong>{{ esReembolso() ? 'Se ajusta' : 'Se mantiene' }}</strong>
-        </div>
-        <div class="resolver__row">
-          <span>Aprobación</span>
-          <strong>{{ esDueno() ? 'Dueño / Admin' : 'Pendiente de dueño' }}</strong>
-        </div>
+          <div class="resolver__row">
+            <span>Impacto en KDS</span>
+            <strong [class.resolver__warn]="solucion() === 're_preparar'">
+              {{ solucion() === 're_preparar' ? 'Prioritario · 30 min' : 'Normal' }}
+            </strong>
+          </div>
+          <div class="resolver__row">
+            <span>Costo asumido</span>
+            <strong>{{ moneda(montoSolucion()) }}</strong>
+          </div>
+          <div class="resolver__row">
+            <span>Stock</span>
+            <strong>{{ esReembolso() ? 'Merma por devolución' : 'Sin reversa' }}</strong>
+          </div>
+          <div class="resolver__row">
+            <span>Comprobante</span>
+            <strong>{{ esReembolso() ? 'Se ajusta' : 'Se mantiene' }}</strong>
+          </div>
+          <div class="resolver__row">
+            <span>Aprobación</span>
+            <strong>{{ esDueno() ? 'Dueño / Admin' : 'Pendiente de dueño' }}</strong>
+          </div>
+        } @else {
+          <div class="resolver__block">
+            <span class="resolver__label">Qué se registra</span>
+            <strong class="resolver__title">Queja del pedido {{ pedido()?.numero ?? '' }}</strong>
+            <span class="resolver__hint">
+              Motivo y detalle. Queda pendiente hasta que se apruebe la solución.
+            </span>
+          </div>
+        }
 
         <span class="resolver__grow"></span>
 
@@ -213,7 +235,7 @@
           (click)="confirmar()"
         >
           <app-icon name="check" [size]="15" />
-          {{ devolucionEnEdicion() ? 'Aprobar solución' : 'Confirmar solución' }}
+          {{ devolucionEnEdicion() ? 'Aprobar solución' : 'Registrar devolución' }}
         </button>
         <button type="button" class="btn-ghost-dark" (click)="descartar()">
           <app-icon name="x" [size]="15" />

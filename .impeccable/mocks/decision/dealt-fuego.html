@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>El fuego sigue tu mano</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#100a09;font-family:'Inter',system-ui,sans-serif;color:#fff}
+#fx{position:absolute;inset:0;z-index:0;cursor:crosshair}
+.brand{position:absolute;top:52px;left:72px;display:flex;align-items:center;gap:14px;z-index:3}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.6);margin-top:2px}
+.mark{position:absolute;left:72px;top:320px;z-index:3;user-select:none}
+.mark h1{font-family:'Poppins',sans-serif;font-weight:800;font-size:120px;line-height:.95;letter-spacing:-5px;
+  color:rgba(255,255,255,.92);text-shadow:0 6px 60px rgba(232,38,44,.35)}
+.mark h1 em{font-style:normal;color:#ff5a3c}
+.mark .tag{margin-top:18px;font-size:14px;color:rgba(255,255,255,.75);max-width:420px;line-height:1.6}
+.mark .hint{margin-top:12px;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.4);font-weight:600}
+.panel{position:absolute;right:110px;top:50%;transform:translateY(-50%);width:410px;background:rgba(20,14,12,.72);
+  backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:34px;z-index:3}
+.panel h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600}
+.panel .sub{font-size:11.5px;color:rgba(255,255,255,.55);margin:4px 0 22px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:14px}
+.field input{height:46px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:0 13px;background:rgba(8,6,5,.55);
+  color:#fff;font-size:13px;outline:none}
+.btn{width:100%;height:46px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;box-shadow:0 10px 34px rgba(232,38,44,.42)}
+.foot{margin-top:16px;font-size:10.5px;color:rgba(255,255,255,.5);text-align:center}
+.addr{position:absolute;left:72px;bottom:44px;z-index:3;font-size:11px;color:rgba(255,255,255,.45)}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="brand">
+  <div class="logo">F</div>
+  <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+</div>
+<div class="mark">
+  <h1>El fuego sigue<br><em>tu mano</em>.</h1>
+  <div class="tag">Mueve el cursor: las brasas te persiguen. Ingresa y el turno se enciende contigo dentro.</div>
+  <div class="hint">ARRASTRA EL CURSOR POR EL ESCENARIO</div>
+</div>
+<div class="panel">
+  <h2>Ingresa al sistema</h2>
+  <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+  <label class="field">Usuario o correo
+    <input type="text" value="maick o tu@fratellis.pe" readonly>
+  </label>
+  <label class="field">Contraseña
+    <input type="password" value="••••••••" readonly>
+  </label>
+  <button class="btn">Ingresar</button>
+  <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+</div>
+<div class="addr">AV. FERROCARRIL N° 973 · EL TAMBO, HUANCAYO</div>
+<script>
+const c = document.getElementById('fx'), x = c.getContext('2d');
+let W, H; function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', size);
+const R = 6.283, P = [];
+for (let i = 0; i < 240; i++) P.push({
+  x: Math.random() * 1440, y: Math.random() * 900, vx: 0, vy: 0,
+  r: .8 + Math.random() * 2.6, w: Math.random() * R, a: .3 + Math.random() * .6, hot: 0
+});
+let mx = -500, my = -500, pmx = -500, pmy = -500;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function t(){
+  x.fillStyle = 'rgba(16,10,9,.32)'; x.fillRect(0, 0, W, H);
+  const dx = mx - pmx, dy = my - pmy; pmx = mx; pmy = my;
+  for (const p of P) {
+    p.w += .04; p.x += Math.sin(p.w) * .25 - p.vx; p.y -= .35 + p.vy;
+    const ddx = mx - p.x, ddy = my - p.y, d = Math.hypot(ddx, ddy) || 1;
+    if (d < 240) { // el cursor es una fuente de calor: atrae y enciende
+      p.vx += (ddx / d) * .5; p.vy = (ddy / d) * .35 - .2; p.hot = Math.min(1, p.hot + .12);
+    } else { p.hot = Math.max(0, p.hot - .02); p.vx *= .96; p.vy *= .96; }
+    if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; p.hot = 0; }
+    const hue = 8 + p.hot * 26, li = 40 + p.hot * 22, sz = p.r * (1 + p.hot * 2.2) * 4;
+    const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz);
+    g.addColorStop(0, 'hsla(' + hue + ',96%,' + li + '%,' + p.a + ')');
+    g.addColorStop(1, 'hsla(' + hue + ',96%,40%,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, sz, 0, R); x.fill();
+  }
+  requestAnimationFrame(t);
+})();
+</script>
+</body>
+</html>

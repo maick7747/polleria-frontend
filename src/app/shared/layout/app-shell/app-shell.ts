@@ -12,6 +12,7 @@ import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter } from 'rxjs';
 import { AuthService } from '../../../core/auth/auth.service';
 import { NotificacionesService } from '../../../core/data/notificaciones.service';
+import { AvisoService } from '../../../core/ui/aviso.service';
 import type { RolNombre } from '../../../core/models';
 import { IconComponent, type IconName } from '../../components/icon/icon';
 
@@ -71,6 +72,7 @@ const NAV_ITEMS: readonly NavItem[] = [
 export class AppShellComponent {
   private readonly auth = inject(AuthService);
   private readonly notificaciones = inject(NotificacionesService);
+  private readonly avisos = inject(AvisoService);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly url = signal<string>(this.router.url);
@@ -88,6 +90,7 @@ export class AppShellComponent {
   readonly subtitle = input<string>('');
   readonly usuario = this.auth.usuario;
   readonly noLeidos = this.notificaciones.noLeidos;
+  readonly aviso = this.avisos.mensaje;
 
   readonly nav = computed<readonly NavItem[]>(() =>
     NAV_ITEMS.filter((item) => this.auth.hasAnyRole(item.roles)),
@@ -121,6 +124,10 @@ export class AppShellComponent {
     if (item.route === '/pedidos-listos') {
       this.notificaciones.marcarLeidos();
     }
+  }
+
+  cerrarAviso(): void {
+    this.avisos.cerrar();
   }
 
   logout(): void {

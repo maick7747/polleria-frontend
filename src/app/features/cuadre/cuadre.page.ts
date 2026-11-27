@@ -132,6 +132,9 @@ export class CuadrePage {
 
   readonly efectivoContado = signal<number>(0);
   readonly pagosDigitales = signal<number>(0);
+  readonly hayConteo = signal<boolean>(false);
+  readonly observacionesCierre = signal<string>('');
+  readonly ultimoCierre = this.cuadre.ultimoCierre;
   readonly confirmando = signal<boolean>(false);
   readonly pdfGenerando = signal<number | null>(null);
   readonly toast = signal<string>('');
@@ -182,23 +185,49 @@ export class CuadrePage {
   readonly historialCargando = this.cuadre.historialCargando;
   readonly historialError = this.cuadre.historialError;
 
-  readonly totalReal = computed<number>(() =>
-    round2(this.efectivoContado() + this.pagosDigitales()),
+  readonly totalReal = computed<number | null>(() =>
+    this.hayConteo() ? round2(this.efectivoContado() + this.pagosDigitales()) : null,
   );
 
-  readonly diferencia = computed<number>(() => round2(this.totalReal() - this.esperado()));
-
-  readonly diferenciaEfectivo = computed<number>(() =>
-    round2(this.efectivoContado() - this.esperadoEfectivo()),
+  readonly diferencia = computed<number | null>(() =>
+    this.hayConteo() && this.totalReal() !== null
+      ? round2(this.totalReal()! - this.esperado())
+      : null,
   );
 
-  readonly diferenciaDigital = computed<number>(() =>
-    round2(this.pagosDigitales() - this.esperadoDigital()),
+  readonly diferenciaEfectivo = computed<number | null>(() =>
+    this.hayConteo() ? round2(this.efectivoContado() - this.esperadoEfectivo()) : null,
   );
 
-  readonly diferenciaAbs = computed<number>(() => Math.abs(this.diferencia()));
+  readonly diferenciaDigital = computed<number | null>(() =>
+    this.hayConteo() ? round2(this.pagosDigitales() - this.esperadoDigital()) : null,
+  );
 
-  readonly cuadrado = computed<boolean>(() => this.diferenciaAbs() < 0.005);
+  readonly diferenciaAbs = computed<number>(() => Math.abs(this.diferencia() ?? 0));
+
+  readonly cuadrado = computed<boolean>(
+    () => this.hayConteo() && this.diferenciaAbs() < 0.005,
+  );
+
+  readonly totalRealTexto = computed<string>(() => {
+    const total = this.totalReal();
+    return total === null ? '—' : this.moneda(total);
+  });
+
+  readonly diferenciaTexto = computed<string>(() => {
+    const diferencia = this.diferencia();
+    return diferencia === null ? '—' : this.moneda(diferencia);
+  });
+
+  readonly diferenciaEfectivoTexto = computed<string>(() => {
+    const diferencia = this.diferenciaEfectivo();
+    return diferencia === null ? '—' : this.moneda(diferencia);
+  });
+
+  readonly diferenciaDigitalTexto = computed<string>(() => {
+    const diferencia = this.diferenciaDigital();
+    return diferencia === null ? '—' : this.moneda(diferencia);
+  });
 
   readonly totalCobros = computed<number>(() => this.pagos.pagos().length);
 
@@ -288,10 +317,13 @@ export class CuadrePage {
   });
 
   readonly notaDiferencia = computed<string>(() => {
+    if (!this.hayConteo()) {
+      return 'Sin arqueo · registra el conteo físico para ver la diferencia';
+    }
     if (this.cuadrado()) {
       return 'Cuadre exacto · sin sobrante ni faltante';
     }
-    return this.diferencia() > 0
+    return (this.diferencia() ?? 0) > 0
       ? 'Sobrante en caja · revisa los cobros del turno'
       : 'Faltante en caja · se genera una alerta al dueño';
   });
@@ -400,24 +432,39 @@ export class CuadrePage {
   }
 
   private inicializarCampos(): void {
-    // Sin datos guardados no se precarga nada: los campos arrancan en 0.
+    // Una caja abierta (nueva o reabierta) arranca sin conteo: no se debe
+    // arrastrar el arqueo anterior ni mostrar un faltante ficticio.
+    const cerrada = this.cuadre.estado() === 'cerrada';
     const contadoGuardado = this.cuadre.efectivoContado();
     const digitalGuardado = this.cuadre.pagosDigitales();
 
-    this.pagosDigitales.set(digitalGuardado > 0 ? digitalGuardado : 0);
-    this.efectivoContado.set(contadoGuardado > 0 ? contadoGuardado : 0);
+    this.pagosDigitales.set(cerrada ? digitalGuardado : 0);
+    this.efectivoContado.set(cerrada ? contadoGuardado : 0);
+    this.hayConteo.set(cerrada);
+    this.observacionesCierre.set('');
   }
 
   onEfectivo(event: Event): void {
     const valor = Number((event.target as HTMLInputElement).value);
     this.efectivoContado.set(Number.isFinite(valor) ? round2(Math.max(0, valor)) : 0);
+    this.hayConteo.set(true);
     this.confirmando.set(false);
   }
 
   onDigitales(event: Event): void {
     const valor = Number((event.target as HTMLInputElement).value);
     this.pagosDigitales.set(Number.isFinite(valor) ? round2(Math.max(0, valor)) : 0);
+    this.hayConteo.set(true);
     this.confirmando.set(false);
+  }
+
+  onObservaciones(event: Event): void {
+    this.observacionesCierre.set((event.target as HTMLTextAreaElement).value);
+  }
+
+  horaUltimoCierre(): string {
+    const ultimo = this.ultimoCierre();
+    return ultimo?.fechaCierre ? formatearHora(ultimo.fechaCierre) : '';
   }
 
   imprimir(): void {
@@ -466,6 +513,20 @@ export class CuadrePage {
       return;
     }
 
+    if (!this.hayConteo()) {
+      this.cierreBloqueado.set('Registra el conteo físico antes de cerrar la caja.');
+      this.confirmando.set(false);
+      return;
+    }
+
+    const diferencia = this.diferencia() ?? 0;
+    if (Math.abs(diferencia) > 0.009 && this.observacionesCierre().trim().length < 5) {
+      this.cierreBloqueado.set('Explica la diferencia de caja (mínimo 5 caracteres).');
+      this.avisar('Escribe el motivo de la diferencia antes de cerrar.', true);
+      this.confirmando.set(true);
+      return;
+    }
+
     if (!this.confirmando()) {
       this.cierreBloqueado.set('');
       this.confirmando.set(true);
@@ -473,13 +534,17 @@ export class CuadrePage {
     }
 
     try {
-      await this.cuadre.cerrar(this.efectivoContado(), this.pagosDigitales());
+      await this.cuadre.cerrar(
+        this.efectivoContado(),
+        this.pagosDigitales(),
+        this.observacionesCierre(),
+      );
       this.confirmando.set(false);
       this.cierreBloqueado.set('');
 
       const mensaje = this.cuadrado()
         ? 'Caja cerrada · cuadre exacto'
-        : `Caja cerrada · diferencia ${this.moneda(this.diferencia())}`;
+        : `Caja cerrada · diferencia ${this.moneda(diferencia)}`;
       this.avisar(mensaje);
 
       this.temporizador = window.setTimeout(() => {

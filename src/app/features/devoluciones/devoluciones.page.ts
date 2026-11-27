@@ -150,6 +150,14 @@ export class DevolucionesPage {
   readonly devolucionesTurno = this.devoluciones.devoluciones;
   readonly pendientes = this.devoluciones.pendientes;
 
+  readonly quejaDelPedido = computed<boolean>(() => {
+    const pedido = this.pedido();
+    if (!pedido) {
+      return false;
+    }
+    return this.devolucionesTurno().some((devolucion) => devolucion.pedidoId === pedido.id);
+  });
+
   // El rol `Admin` está excluido de M8 (ruta y permiso); solo Dueño/Admin aprueba.
   readonly esDueno = computed<boolean>(() =>
     this.auth.hasAnyRole(['Dueño/Admin']),
@@ -434,20 +442,17 @@ export class DevolucionesPage {
       return;
     }
 
-    const ok = await this.devoluciones.resolver(devolucion.id, this.solucion());
+    // La queja nace PENDIENTE: la solución se aprueba después desde la lista
+    // (antes se creaba y resolvía en el mismo clic, A3-H01).
     this.guardando.set(false);
-    if (!ok) {
-      this.avisar(
-        this.devoluciones.error() ?? 'No se pudo resolver la devolución.',
-        true,
-      );
-      return;
-    }
     this.sincronizarMeta();
-    this.avisar(`Devolución registrada · ${this.tituloSolucion()}`);
-    this.navTimer = window.setTimeout(() => {
-      void this.router.navigate(['/comandas']);
-    }, 1500);
+    this.avisar('Devolución registrada · pendiente de aprobar');
+    await this.cargarLista();
+    this.devolucionEnEdicion.set(null);
+    this.pedido.set(null);
+    this.pedidoId.set(0);
+    this.pedidoResumen.set(null);
+    this.resultadosPedido.set([]);
   }
 
   async resolverFila(devolucion: Devolucion): Promise<void> {

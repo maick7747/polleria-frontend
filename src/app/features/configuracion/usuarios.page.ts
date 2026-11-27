@@ -336,6 +336,15 @@ export class UsuariosPage {
   }
 
   origen(codigo: string): string {
+    // Prioriza los roles que el usuario tiene seleccionados; antes se mostraba
+    // el primer rol del catálogo con ese permiso (Dueño/Admin) aunque el
+    // usuario solo tuviera Admin (A5-H09).
+    const propios = this.roles()
+      .filter((rol) => this.rolesDraft().includes(rol.nombre) && rol.permisos.includes(codigo))
+      .map((rol) => rol.nombre);
+    if (propios.length > 0) {
+      return propios.join(' + ');
+    }
     const rol = this.roles().find((item) => item.permisos.includes(codigo));
     return rol ? rol.nombre : '';
   }

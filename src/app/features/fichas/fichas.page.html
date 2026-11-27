@@ -1,5 +1,9 @@
 <app-shell title="Fichas técnicas" [subtitle]="subtitulo()">
   <div actions class="header-actions">
+    <button type="button" class="dark-link" (click)="nuevoPlatillo()">
+      <app-icon name="plus" [size]="15" />
+      Nuevo platillo
+    </button>
     <a
       class="ghost-link"
       [routerLink]="['/fichas-tecnicas/ingredientes']"
@@ -163,6 +167,9 @@
             <span class="detalle__meta">
               {{ fila.categoria }} · {{ fila.ingredientes }} ingredientes · act. 12 oct
             </span>
+            <span class="detalle__estado" [class.is-off]="!activoSeleccionado()">
+              {{ activoSeleccionado() ? 'Activo en el menú' : 'Inactivo · no se vende' }}
+            </span>
 
             <span class="hr"></span>
 
@@ -324,6 +331,15 @@
             <app-icon name="note-pencil" [size]="15" />
             Editar ficha
           </button>
+          <button
+            type="button"
+            class="btn-secondary"
+            [disabled]="!seleccionado() || guardando()"
+            (click)="alternarActivo()"
+          >
+            <app-icon [name]="activoSeleccionado() ? 'x' : 'check-circle'" [size]="14" />
+            {{ activoSeleccionado() ? 'Desactivar plato' : 'Activar plato' }}
+          </button>
         }
         <p class="rent__foot">Cambios con registro de usuario y fecha</p>
       </div>
@@ -334,6 +350,105 @@
     <span>La ficha técnica define el descuento de stock por plato vendido</span>
     <span>Food cost = costo del plato / precio de venta</span>
   </div>
+
+  @if (creando()) {
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nuevo-platillo-title">
+      <div class="modal__card">
+        <header class="modal__head">
+          <h2 id="nuevo-platillo-title">Nuevo platillo</h2>
+          <button type="button" class="modal__close" aria-label="Cerrar" (click)="cancelarNuevo()">
+            ×
+          </button>
+        </header>
+
+        <div class="modal__grid">
+          <label class="modal__field">
+            <span>Nombre</span>
+            <input
+              type="text"
+              maxlength="120"
+              [value]="nuevoNombre()"
+              (input)="onNuevoNombre($event)"
+              placeholder="Ej. Alitas a la brasa"
+            />
+          </label>
+
+          <label class="modal__field">
+            <span>Categoría</span>
+            <select [value]="nuevaCategoria()" (change)="onNuevaCategoria($event)">
+              @for (cat of categorias(); track cat.nombre) {
+                @if (cat.nombre !== 'Todas') {
+                  <option [value]="cat.nombre">{{ cat.nombre }}</option>
+                }
+              }
+            </select>
+          </label>
+
+          <label class="modal__field">
+            <span>Precio de venta (S/)</span>
+            <input
+              type="number"
+              min="0"
+              step="0.5"
+              [value]="nuevoPrecio()"
+              (input)="onNuevoPrecio($event)"
+            />
+          </label>
+
+          <label class="modal__field">
+            <span>Tiempo de preparación (min)</span>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              [value]="nuevoTiempo()"
+              (input)="onNuevoTiempo($event)"
+            />
+          </label>
+
+          <label class="modal__field">
+            <span>Estación</span>
+            <select [value]="nuevaEstacion()" (change)="onNuevaEstacion($event)">
+              <option value="parrilla">Parrilla</option>
+              <option value="frituras">Frituras</option>
+              <option value="frios">Fríos</option>
+              <option value="bar">Bar</option>
+            </select>
+          </label>
+
+          <label class="modal__field">
+            <span>Curso</span>
+            <select [value]="nuevoCurso()" (change)="onNuevoCurso($event)">
+              <option value="entrada">Entrada</option>
+              <option value="fondo">Fondo</option>
+              <option value="postre">Postre</option>
+            </select>
+          </label>
+
+          <label class="modal__field modal__field--full">
+            <span>Descripción</span>
+            <input
+              type="text"
+              maxlength="300"
+              [value]="nuevaDescripcion()"
+              (input)="onNuevaDescripcion($event)"
+              placeholder="Ingredientes o presentación"
+            />
+          </label>
+        </div>
+
+        <footer class="modal__foot">
+          <button type="button" class="btn-secondary" [disabled]="guardando()" (click)="cancelarNuevo()">
+            Cancelar
+          </button>
+          <button type="button" class="btn-primary" [disabled]="guardando()" (click)="guardarNuevo()">
+            <app-icon name="check-circle" [size]="14" />
+            {{ guardando() ? 'Creando…' : 'Crear platillo' }}
+          </button>
+        </footer>
+      </div>
+    </div>
+  }
 
   @if (toast()) {
     <div class="toast" role="status">

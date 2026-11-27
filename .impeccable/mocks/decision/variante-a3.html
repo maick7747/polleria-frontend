@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>A3 · Foto real + comanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#15151a;font-family:'Inter',system-ui,sans-serif;color:#fff}
+.stage{display:grid;grid-template-columns:56% 44%;height:100%}
+.photo{position:relative;overflow:hidden}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 30%;
+  animation:viva 36s ease-in-out infinite alternate}
+@keyframes viva{from{transform:scale(1)}to{transform:scale(1.07) translateY(-12px)}}
+.photo .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,21,26,.10) 0%,transparent 30%,rgba(21,21,26,.72) 78%,rgba(21,21,26,.88) 100%)}
+.ph-brand{position:absolute;left:44px;bottom:40px;z-index:2;display:flex;flex-direction:column;gap:10px}
+.brandrow{display:flex;align-items:center;gap:13px}
+.logo{width:46px;height:46px;border-radius:13px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:20px;font-weight:700;box-shadow:0 8px 26px rgba(0,0,0,.4)}
+.brandrow b{font-family:'Poppins',sans-serif;font-size:18px;font-weight:600}
+.brandrow small{display:block;font-size:10px;font-weight:600;letter-spacing:.13em;color:rgba(255,255,255,.75);margin-top:2px}
+.rubros{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid rgba(255,255,255,.28);background:rgba(21,21,26,.45);backdrop-filter:blur(6px);
+  border-radius:999px;padding:6px 13px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:rgba(255,255,255,.92)}
+.addr{font-size:11px;color:rgba(255,255,255,.66)}
+.tag-real{position:absolute;top:34px;left:44px;z-index:2;font-size:9.5px;font-weight:700;letter-spacing:.18em;
+  color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.25);background:rgba(21,21,26,.4);backdrop-filter:blur(6px);
+  border-radius:999px;padding:6px 12px}
+.right{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 44px;position:relative}
+.mark{font-family:'Poppins',sans-serif;font-weight:800;font-size:54px;letter-spacing:-2px;cursor:default;user-select:none}
+.mark span{display:inline-block;color:#3a3a44;transition:color .2s ease, transform .2s ease}
+.mark span.hot{color:#e8262c;transform:translateY(-5px)}
+.mark .ap{color:#e8262c}
+.tagline{margin:10px 0 6px;font-size:12.5px;color:#8a8a94}
+.right .foot{margin-top:22px;font-size:10px;letter-spacing:.1em;color:#6f6f7a}
+.wheel{display:flex;flex-direction:column;align-items:center;animation:balanza 7s ease-in-out infinite;transform-origin:top center;margin-top:20px}
+@keyframes balanza{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+.rod{width:330px;height:12px;border-radius:6px;background:linear-gradient(180deg,#3a3a44,#1d1d24);
+  box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14);position:relative;z-index:3}
+.rod::before,.rod::after{content:'';position:absolute;top:2px;width:8px;height:8px;border-radius:50%;
+  background:#0a0a0d;border:1px solid #3a3a44}
+.rod::before{left:74px}.rod::after{right:74px}
+.ticket{width:360px;background:#fbfbf9;color:#15151a;margin-top:-4px;padding:32px 30px 20px;position:relative;
+  border-radius:0 0 12px 12px;box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(-1deg)}
+.ticket::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(90deg,#fbfbf9 5px,transparent 5px);background-size:14px 8px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #15151a;padding-bottom:10px}
+.thead b{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em}
+.thead span{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#c41e23}
+.h2{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600;margin:15px 0 2px}
+.hsub{font-size:10.5px;color:#a3a3ad;margin-bottom:13px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#7c7c88;margin-bottom:14px}
+.field input{height:38px;border:0;border-bottom:2px dashed #c9c7c4;background:transparent;padding:0 2px;
+  font-size:13px;font-weight:500;color:#15151a;outline:none;transition:border-color .2s ease}
+.field input:focus{border-bottom-color:#e8262c;border-bottom-style:solid}
+.btn{width:100%;height:44px;border:0;border-radius:10px;background:#15151a;color:#fbfbf9;margin-top:6px;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 10px 24px rgba(21,21,26,.28)}
+.tsep{border-top:2px dashed #c9c7c4;margin:15px 0 9px}
+.tfoot{font-size:9.5px;letter-spacing:.08em;color:#a3a3ad;text-align:center}
+.stamp{position:absolute;right:-24px;bottom:34px;width:84px;height:84px;border-radius:50%;border:3px solid #e8262c;
+  color:#e8262c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transform:rotate(-12deg);background:rgba(251,251,249,.6);box-shadow:0 10px 26px rgba(232,38,44,.25)}
+.stamp b{font-family:'Poppins',sans-serif;font-size:12.5px;letter-spacing:.1em}
+.stamp small{font-size:8px;letter-spacing:.2em;font-weight:700}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="photo">
+    <img src="local.jpg" alt="Local real de Fratelli's en El Tambo, Huancayo">
+    <div class="scrim"></div>
+    <div class="tag-real">LOCAL REAL · EL TAMBO, HUANCAYO</div>
+    <div class="ph-brand">
+      <div class="brandrow">
+        <div class="logo">F</div>
+        <div><b>Fratelli's Restaurante</b><small>PIZZAS · PASTAS · ALITAS · BROASTERS</small></div>
+      </div>
+      <div class="rubros">
+        <span class="chip">Delivery propio</span>
+        <span class="chip">Rappi</span>
+        <span class="chip">PedidosYa</span>
+      </div>
+      <div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="mark" id="m">
+      <span>F</span><span>R</span><span>A</span><span>T</span><span>E</span><span>L</span><span>L</span><span>I</span><span class="ap">'</span><span>S</span>
+    </div>
+    <div class="tagline">El pulso del turno, en una sola pantalla.</div>
+    <div class="wheel">
+      <div class="rod"></div>
+      <div class="ticket">
+        <div class="thead"><b>FRATELLI'S</b><span>COMANDA · N° 000231</span></div>
+        <div class="h2">Ingresa al sistema</div>
+        <div class="hsub">Gestión integral · Turno vigente</div>
+        <label class="field">USUARIO O CORREO
+          <input type="text" value="maick o tu@fratellis.pe" readonly>
+        </label>
+        <label class="field">CONTRASEÑA
+          <input type="password" value="••••••••" readonly>
+        </label>
+        <button class="btn">INGRESAR</button>
+        <div class="tsep"></div>
+        <div class="tfoot">SOLO PERSONAL AUTORIZADO · RBAC MULTI-ROL</div>
+        <div class="stamp"><b>TURNO</b><small>NOCTURNO</small></div>
+      </div>
+    </div>
+    <div class="foot">SOLO PERSONAL AUTORIZADO · RBAC MULTI-ROL</div>
+  </div>
+</div>
+<script>
+const letters = [...document.querySelectorAll('#m span')];
+let mx = -1, my = -1;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function probe(){
+  letters.forEach(s => {
+    const r = s.getBoundingClientRect();
+    const d = Math.hypot(mx - (r.left + r.width/2), my - (r.top + r.height/2));
+    s.classList.toggle('hot', d < 130);
+  });
+  setTimeout(probe, 70);
+})();
+</script>
+</body>
+</html>

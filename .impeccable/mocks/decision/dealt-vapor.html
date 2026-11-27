@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Vapor de la cocina</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#15151a;color:#fff;position:relative}
+.heat{position:absolute;left:0;right:0;bottom:0;height:300px;pointer-events:none;
+  background:radial-gradient(ellipse 70% 90% at 30% 100%,rgba(232,38,44,.18),transparent 60%),
+             radial-gradient(ellipse 60% 80% at 75% 100%,rgba(232,38,44,.10),transparent 60%)}
+.wisp{position:absolute;bottom:-80px;width:120px;height:220px;pointer-events:none;filter:blur(22px);opacity:0;
+  background:radial-gradient(ellipse 50% 60% at 50% 60%,rgba(255,255,255,.32),transparent 70%);
+  animation:vapor 9s linear infinite}
+.w1{left:180px;animation-delay:0s}.w2{left:340px;animation-delay:2.8s;width:90px;height:190px}
+.w3{left:520px;animation-delay:5.2s;width:150px;height:260px}.w4{left:96px;animation-delay:6.6s;width:70px;height:160px}
+@keyframes vapor{0%{transform:translateY(0) scale(.6);opacity:0}12%{opacity:.75}55%{transform:translateY(-320px) scale(1.25) translateX(28px);opacity:.35}
+  100%{transform:translateY(-560px) scale(1.7) translateX(-16px);opacity:0}}
+.brand{position:absolute;top:52px;left:72px;display:flex;align-items:center;gap:14px;z-index:2}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.copy{position:absolute;left:72px;top:300px;max-width:480px;z-index:2}
+.copy h1{font-family:'Poppins',sans-serif;font-size:52px;font-weight:600;line-height:1.08;letter-spacing:-1.6px}
+.copy h1 em{font-style:normal;color:#e8262c}
+.copy p{margin-top:16px;font-size:13.5px;line-height:1.65;color:#8a8a94;max-width:400px}
+.addr{position:absolute;left:72px;bottom:56px;font-size:11px;color:#6f6f7a;z-index:2}
+.panel{position:absolute;right:130px;top:50%;transform:translateY(-50%);width:400px;background:#1b1b21;
+  border:1px solid #2a2a32;border-radius:20px;padding:34px;z-index:2;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.panel h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;color:#fff}
+.panel .sub{font-size:11.5px;color:#8a8a94;margin:4px 0 22px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#c7c7cf;margin-bottom:14px}
+.field input{height:46px;border:1px solid #2a2a32;border-radius:12px;padding:0 13px;background:#15151a;color:#fff;font-size:13px;outline:none}
+.btn{width:100%;height:46px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600}
+.foot{margin-top:16px;font-size:10.5px;color:#6f6f7a;text-align:center}
+.tick{position:absolute;right:130px;bottom:56px;display:flex;gap:10px;z-index:2}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid #2a2a32;background:rgba(27,27,33,.8);border-radius:999px;
+  padding:8px 14px;font-size:11px;font-weight:500;color:#c7c7cf}
+.chip b{width:6px;height:6px;border-radius:50%;background:#e8262c;display:block;animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+</style>
+</head>
+<body>
+<div class="heat"></div>
+<div class="wisp w1"></div><div class="wisp w2"></div><div class="wisp w3"></div><div class="wisp w4"></div>
+<div class="brand">
+  <div class="logo">F</div>
+  <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+</div>
+<div class="copy">
+  <h1>Recién hecho,<br>a fuego <em>lento</em>.</h1>
+  <p>Cocina, mesas, delivery y caja respirando en el mismo turno. La cuenta se cierra al final, una sola vez.</p>
+</div>
+<div class="panel">
+  <h2>Ingresa al sistema</h2>
+  <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+  <label class="field">Usuario o correo
+    <input type="text" value="maick o tu@fratellis.pe" readonly>
+  </label>
+  <label class="field">Contraseña
+    <input type="password" value="••••••••" readonly>
+  </label>
+  <button class="btn">Ingresar</button>
+  <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+</div>
+<div class="tick">
+  <div class="chip"><b></b>KDS al día</div>
+  <div class="chip"><b></b>10 mesas</div>
+</div>
+<div class="addr">AV. FERROCARRIL N° 973 · EL TAMBO, HUANCAYO</div>
+</body>
+</html>

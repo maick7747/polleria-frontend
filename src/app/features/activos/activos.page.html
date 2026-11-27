@@ -252,8 +252,15 @@
           <div class="dchips">
             <button type="button" class="dchip dchip--btn" [class.is-on]="fEstado() === 'activo'" (click)="elegirEstado('activo')">Operativo</button>
             <button type="button" class="dchip dchip--btn" [class.is-on]="fEstado() === 'en_reparacion'" (click)="elegirEstado('en_reparacion')">En mantenimiento</button>
-            <button type="button" class="dchip dchip--btn" [class.is-on]="fEstado() === 'dado_de_baja'" (click)="elegirEstado('dado_de_baja')">Fuera de servicio</button>
+            <button type="button" class="dchip dchip--btn" [class.is-on]="fEstado() === 'dado_de_baja'" (click)="elegirEstado('dado_de_baja')">Baja definitiva</button>
           </div>
+
+          @if (fEstado() === 'dado_de_baja') {
+            <label class="campo-dark">
+              <span>Motivo de la baja (obligatorio)</span>
+              <textarea rows="2" [value]="fMotivoBaja()" (input)="onMotivoBaja($event)" placeholder="Ej. Reparación mayor al valor del activo"></textarea>
+            </label>
+          }
 
           <span class="detalle__grow"></span>
 

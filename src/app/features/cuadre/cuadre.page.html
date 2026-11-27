@@ -284,7 +284,7 @@
               <span class="hint">Esperado digital {{ moneda(esperadoDigital()) }}</span>
               <div class="row">
                 <span class="row__label">Total contado</span>
-                <strong class="row__value">{{ moneda(totalReal()) }}</strong>
+                <strong class="row__value">{{ totalRealTexto() }}</strong>
               </div>
 
               <span class="hairline"></span>
@@ -293,13 +293,18 @@
                 <span class="row__label row__label--strong">Diferencia</span>
                 <strong
                   class="row__big"
-                  [class.is-ok]="cuadrado()"
-                  [class.is-bad]="!cuadrado()"
+                  [class.is-ok]="diferencia() !== null && cuadrado()"
+                  [class.is-bad]="diferencia() !== null && !cuadrado()"
                 >
-                  {{ moneda(diferencia()) }}
+                  {{ diferencia() === null ? 'Sin arqueo' : diferenciaTexto() }}
                 </strong>
               </div>
-              @if (cuadrado()) {
+              @if (diferencia() === null) {
+                <span class="nota">
+                  <app-icon name="clock" [size]="12" />
+                  Registra el efectivo y los pagos digitales para calcular la diferencia
+                </span>
+              } @else if (cuadrado()) {
                 <span class="nota nota--ok">
                   <app-icon name="check-circle" [size]="12" />
                   Cuadre exacto · sin faltante
@@ -307,13 +312,33 @@
               } @else {
                 <span class="nota nota--bad">
                   <app-icon name="warning-circle" [size]="12" />
-                  {{ diferencia() > 0 ? 'Sobrante en caja' : 'Faltante en caja' }}
+                  {{ (diferencia() ?? 0) > 0 ? 'Sobrante en caja' : 'Faltante en caja' }}
                 </span>
               }
               <span class="hint">
-                Por canal · efectivo {{ moneda(diferenciaEfectivo()) }} · digital
-                {{ moneda(diferenciaDigital()) }}
+                Por canal · efectivo {{ diferenciaEfectivoTexto() }} · digital
+                {{ diferenciaDigitalTexto() }}
               </span>
+
+              @if (ultimoCierre(); as ultimo) {
+                <span class="hint">
+                  Último cierre {{ horaUltimoCierre() }} · contado {{ moneda(ultimo.totalReal) }} ·
+                  diferencia {{ moneda(ultimo.diferencia) }}
+                </span>
+              }
+
+              @if (diferencia() !== null && !cuadrado()) {
+                <label class="pendiente__campo pendiente__campo--full">
+                  <span>Motivo de la diferencia <em>(obligatorio, mínimo 5 caracteres)</em></span>
+                  <textarea
+                    rows="2"
+                    maxlength="300"
+                    [value]="observacionesCierre()"
+                    (input)="onObservaciones($event)"
+                    placeholder="Ej.: faltante por vuelto mal entregado"
+                  ></textarea>
+                </label>
+              }
             </div>
           </div>
 
@@ -355,14 +380,18 @@
         <div class="diferencia__result">
           <span class="eyebrow eyebrow--dark">RESULTADO DEL ARQUEO</span>
           <div class="diferencia__amount">
-            <span class="diferencia__cur">S/</span>
-            <span
-              class="diferencia__big"
-              [class.is-ok]="cuadrado()"
-              [class.is-bad]="!cuadrado()"
-            >
-              {{ diferenciaAbs().toFixed(2) }}
-            </span>
+            @if (diferencia() === null) {
+              <span class="diferencia__big">—</span>
+            } @else {
+              <span class="diferencia__cur">S/</span>
+              <span
+                class="diferencia__big"
+                [class.is-ok]="cuadrado()"
+                [class.is-bad]="!cuadrado()"
+              >
+                {{ diferenciaAbs().toFixed(2) }}
+              </span>
+            }
           </div>
           <span class="diferencia__note">{{ notaDiferencia() }}</span>
         </div>
@@ -376,12 +405,12 @@
           </div>
           <div>
             <span>Contado</span>
-            <strong>{{ moneda(totalReal()) }}</strong>
+            <strong>{{ totalRealTexto() }}</strong>
           </div>
           <div>
             <span>Diferencia</span>
-            <strong [class.is-ok]="cuadrado()" [class.is-bad]="!cuadrado()">
-              {{ moneda(diferencia()) }}
+            <strong [class.is-ok]="cuadrado()" [class.is-bad]="diferencia() !== null && !cuadrado()">
+              {{ diferenciaTexto() }}
             </strong>
           </div>
         </div>
@@ -516,8 +545,16 @@
               <div class="tabla__row">
                 <span class="meta">{{ fila.fecha }}</span>
                 <span>
-                  <app-chip [variant]="fila.estado === 'cerrada' ? 'neutral' : 'success'">
-                    {{ fila.estado }}
+                  <app-chip
+                    [variant]="
+                      fila.estado === 'cerrada'
+                        ? 'neutral'
+                        : fila.reabiertoEn
+                          ? 'warning'
+                          : 'success'
+                    "
+                  >
+                    {{ fila.estado === 'abierta' && fila.reabiertoEn ? 'reabierta' : fila.estado }}
                   </app-chip>
                 </span>
                 <span class="right monto">{{ moneda(fila.fondoInicial) }}</span>

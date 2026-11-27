@@ -357,6 +357,9 @@ export class PedidosPage {
         window.clearTimeout(this.toastTimer);
       }
     });
+    if (this.puedeDelivery) {
+      void this.delivery.cargarRepartidores();
+    }
     void this.cargar();
   }
 

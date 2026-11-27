@@ -53,4 +53,12 @@
 
     <ng-content></ng-content>
   </main>
+
+  @if (aviso(); as mensaje) {
+    <div class="shell-aviso" role="alert">
+      <app-icon name="warning-circle" [size]="16" />
+      <span>{{ mensaje }}</span>
+      <button type="button" aria-label="Cerrar aviso" (click)="cerrarAviso()">×</button>
+    </div>
+  }
 </div>

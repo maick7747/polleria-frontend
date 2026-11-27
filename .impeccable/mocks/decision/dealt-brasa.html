@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>La brasa viva</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#0a0a0c;font-family:'Inter',system-ui,sans-serif;color:#fff}
+#fire{position:absolute;inset:0;z-index:0}
+.scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,10,12,.55) 0%,rgba(10,10,12,.15) 42%,rgba(10,10,12,.82) 100%)}
+.brand{position:absolute;top:48px;left:64px;display:flex;align-items:center;gap:14px;z-index:3}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700;box-shadow:0 8px 30px rgba(232,38,44,.4)}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.65);margin-top:2px}
+.copy{position:absolute;left:64px;top:230px;z-index:3;max-width:560px}
+.copy h1{font-family:'Poppins',sans-serif;font-size:58px;font-weight:700;line-height:1.04;letter-spacing:-2px;
+  text-shadow:0 4px 30px rgba(0,0,0,.65)}
+.copy h1 em{font-style:normal;color:#ff5a3c}
+.copy p{margin-top:16px;font-size:14px;line-height:1.65;color:rgba(255,255,255,.82);max-width:420px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.panel{position:absolute;left:64px;bottom:64px;width:430px;background:rgba(18,18,22,.72);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.10);border-radius:20px;padding:32px;z-index:3}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600}
+.panel .sub{font-size:11px;color:rgba(255,255,255,.55);margin:4px 0 20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:13px}
+.field input{height:45px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:0 13px;background:rgba(10,10,12,.5);
+  color:#fff;font-size:13px;outline:none}
+.btn{width:100%;height:45px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;box-shadow:0 10px 34px rgba(232,38,44,.42)}
+.foot{margin-top:15px;font-size:10.5px;color:rgba(255,255,255,.5);text-align:center}
+.chips{position:absolute;right:64px;bottom:64px;display:flex;flex-direction:column;gap:10px;z-index:3;align-items:flex-end}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(18,18,22,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.10);
+  border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:500;color:rgba(255,255,255,.9)}
+.chip b{width:6px;height:6px;border-radius:50%;background:#ff5a3c;display:block}
+.meta{position:absolute;right:64px;top:52px;z-index:3;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.5)}
+</style>
+</head>
+<body>
+<canvas id="fire"></canvas>
+<div class="scrim"></div>
+<div class="brand">
+  <div class="logo">F</div>
+  <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+</div>
+<div class="meta">TURNO NOCHE · 11:00–22:00</div>
+<div class="copy">
+  <h1>La brasa<br>nunca se <em>apaga</em>.</h1>
+  <p>El sistema vive como la brasa del pollo: fuego real, administración real. Ventas, cocina, delivery y caja en el mismo turno.</p>
+</div>
+<div class="panel">
+  <h2>Ingresa al sistema</h2>
+  <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+  <label class="field">Usuario o correo
+    <input type="text" value="maick o tu@fratellis.pe" readonly>
+  </label>
+  <label class="field">Contraseña
+    <input type="password" value="••••••••" readonly>
+  </label>
+  <button class="btn">Ingresar</button>
+  <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+</div>
+<div class="chips">
+  <div class="chip"><b></b>KDS al día</div>
+  <div class="chip"><b></b>Caja por abrir</div>
+</div>
+<script>
+const c = document.getElementById('fire'), x = c.getContext('2d');
+let W, H; const P = [];
+function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', size);
+const R = 6.283;
+for (let i = 0; i < 160; i++) P.push({
+  x: Math.random() * 1440, y: H - Math.random() * 200, r: 1 + Math.random() * 3.2,
+  v: .5 + Math.random() * 1.6, w: Math.random() * R, hue: 8 + Math.random() * 26, a: .5 + Math.random() * .5
+});
+for (let i = 0; i < 14; i++) P.push({ // brasas grandes
+  x: 200 + Math.random() * 1100, y: H - 40 - Math.random() * 130, r: 22 + Math.random() * 34,
+  v: .04 + Math.random() * .05, w: Math.random() * R, hue: 10 + Math.random() * 20, a: .5 + Math.random() * .3, big: 1
+});
+(function t(){
+  x.fillStyle = '#0a0a0c'; x.fillRect(0, 0, W, H);
+  for (const p of P) {
+    p.w += p.big ? .045 : .03; p.y -= p.v;
+    p.x += Math.sin(p.w) * (p.big ? .45 : .5);
+    const fl = .75 + Math.sin(p.w * (p.big ? 2.2 : 4.1)) * .25;
+    if (!p.big && p.y < -30) { p.y = H + 10 + Math.random() * 60; p.x = Math.random() * W; }
+    const g = x.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * (p.big ? 2.6 : 5));
+    g.addColorStop(0, 'hsla(' + p.hue + ',95%,' + (p.big ? 42 : 52) + '%,' + (p.a * fl) + ')');
+    g.addColorStop(.55, 'hsla(' + p.hue + ',95%,' + (p.big ? 30 : 40) + '%,' + (p.a * fl * .5) + ')');
+    g.addColorStop(1, 'hsla(' + p.hue + ',95%,30%,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(p.x, p.y, p.r * (p.big ? 2.6 : 5), 0, R); x.fill();
+  }
+  requestAnimationFrame(t);
+})();
+</script>
+</body>
+</html>

@@ -26,6 +26,7 @@ export interface ComandaKds {
   numero: string;
   origen: 'Local' | 'Delivery' | 'Externo';
   referencia: string;
+  total: number;
   creadoEn: string;
   minutos: number;
   prioritaria: boolean;
@@ -68,6 +69,7 @@ export class CocinaService {
         numero: pedido.numero,
         origen: this.origen(pedido),
         referencia: this.referencia(pedido),
+        total: pedido.total,
         creadoEn: pedido.fechaPedido,
         minutos,
         prioritaria: minutos > UMBRAL_KDS_MIN,
@@ -321,7 +323,7 @@ export class CocinaService {
     if (pedido.canal === 'local') {
       return 'Local';
     }
-    if (pedido.canal === 'delivery_propio') {
+    if (pedido.canal === 'delivery_propio' || pedido.canal === 'whatsapp') {
       return 'Delivery';
     }
     return 'Externo';
@@ -331,7 +333,7 @@ export class CocinaService {
     if (pedido.mesaId !== null) {
       return `Mesa ${String(pedido.mesaId).padStart(2, '0')}`;
     }
-    if (pedido.canal === 'delivery_propio') {
+    if (pedido.canal === 'delivery_propio' || pedido.canal === 'whatsapp') {
       return pedido.direccionEntrega ?? 'Delivery propio';
     }
     if (pedido.canal === 'rappi') {

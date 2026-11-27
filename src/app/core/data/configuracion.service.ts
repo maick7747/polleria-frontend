@@ -3,7 +3,7 @@ import { firstValueFrom, type Observable } from 'rxjs';
 import type { Configuracion, Permiso, RolNombre } from '../models';
 import { ApiClient } from '../api/api.client';
 import { USE_API } from '../api/api.config';
-import { esApiError, mensajeError } from '../api/api.helpers';
+import { mensajeError } from '../api/api.helpers';
 import type { ApiList, PageMeta, PermisoDto, RolDto, UsuarioDto } from '../api/api.types';
 import {
   toPermiso,
@@ -511,24 +511,15 @@ export class ConfiguracionService {
     cuerpo: Record<string, unknown>,
     roles: readonly RolNombre[],
   ): Promise<T> {
-    const ids = roles
-      .map((nombre) => this.rolesCatalogo().find((rol) => rol.nombre === nombre)?.id)
-      .filter((id): id is number => typeof id === 'number');
-
-    const enviar = (payload: unknown[]): Observable<T> =>
+    // El backend acepta los nombres de rol. Antes se enviaban primero los IDs,
+    // el backend respondía 400 y se reintentaba con nombres: dos peticiones
+    // por cada alta/guardado (A5-H01).
+    const enviar = (): Observable<T> =>
       metodo === 'post'
-        ? this.api.post<T>(ruta, { ...cuerpo, roles: payload })
-        : this.api.put<T>(ruta, { ...cuerpo, roles: payload });
+        ? this.api.post<T>(ruta, { ...cuerpo, roles: [...roles] })
+        : this.api.put<T>(ruta, { ...cuerpo, roles: [...roles] });
 
-    try {
-      return await firstValueFrom(enviar(ids.length > 0 ? ids : [...roles]));
-    } catch (error) {
-      const validacion = esApiError(error) && (error.status === 400 || error.status === 422);
-      if (!validacion) {
-        throw error;
-      }
-      return await firstValueFrom(enviar([...roles]));
-    }
+    return await firstValueFrom(enviar());
   }
 
   private aplicarConfiguracion(dto: ConfiguracionDto): void {

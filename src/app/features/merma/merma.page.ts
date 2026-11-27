@@ -79,9 +79,9 @@ export class MermaPage {
 
   readonly tipoId = signal<number>(0);
   readonly insumoId = signal<number>(1);
-  readonly cantidad = signal<string>('3.5');
+  readonly cantidad = signal<string>('');
   readonly clasificacion = signal<ClasificacionMerma>('evitable');
-  readonly causaRaiz = signal<string>('Producción por encima de la demanda del turno');
+  readonly causaRaiz = signal<string>('');
   readonly observacion = signal<string>('');
 
   readonly toast = signal<string>('');

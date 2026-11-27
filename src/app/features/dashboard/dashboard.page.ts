@@ -66,6 +66,10 @@ export class DashboardPage {
 
   readonly pedidosActivos = this.dashboard.pedidosActivos;
   readonly desglose = this.dashboard.desglose;
+  readonly puedePedidos = this.dashboard.puedePedidos;
+  readonly puedeInventario = this.dashboard.puedeInventario;
+  readonly puedeMerma = this.dashboard.puedeMerma;
+  readonly puedeCaja = this.dashboard.puedeCaja;
   readonly stockBajo = computed(() => this.dashboard.stockBajo().length);
   readonly nombresStockBajo = computed(() =>
     this.dashboard

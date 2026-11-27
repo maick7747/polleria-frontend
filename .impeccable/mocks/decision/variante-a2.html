@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>A2 · La marca se enciende + comanda</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#15151a;font-family:'Inter',system-ui,sans-serif;color:#fff}
+#embers{position:absolute;inset:0;z-index:0}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(232,38,44,.15),transparent 60%);transform:translate(-50%,-50%);left:-999px}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:1fr 440px;height:100%;padding:56px 72px 44px 72px;gap:24px}
+.left{display:flex;flex-direction:column;justify-content:center;gap:0;user-select:none}
+.brandrow{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700}
+.brandrow b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brandrow small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.word{display:flex;flex-wrap:wrap;font-family:'Poppins',sans-serif;font-weight:800;font-size:132px;line-height:.95;letter-spacing:-6px;cursor:default}
+.word span{display:inline-block;color:#26262e;transition:color 2.2s ease, transform .35s cubic-bezier(.2,.7,.3,1), text-shadow 2.2s ease}
+.word span.hot{color:#e8262c;transform:translateY(-10px) scale(1.05);text-shadow:0 12px 46px rgba(232,38,44,.5);transition:color .12s ease, transform .18s ease, text-shadow .12s ease}
+.word span.warm{color:#8a3a3a}
+.word .ap{color:#e8262c;text-shadow:0 0 34px rgba(232,38,44,.5)}
+.tag{margin-top:30px;font-family:'Poppins',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.3px;color:#fff}
+.addr{margin-top:auto;font-size:11px;color:#6f6f7a}
+.right{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.rod{width:330px;height:12px;border-radius:6px;background:linear-gradient(180deg,#3a3a44,#1d1d24);
+  box-shadow:0 6px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.14);position:relative;z-index:3}
+.rod::before,.rod::after{content:'';position:absolute;top:2px;width:8px;height:8px;border-radius:50%;
+  background:#0a0a0d;border:1px solid #3a3a44}
+.rod::before{left:74px}.rod::after{right:74px}
+.wheel{display:flex;flex-direction:column;align-items:center;animation:balanza 7s ease-in-out infinite;transform-origin:top center}
+@keyframes balanza{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+.ticket{width:360px;background:#fbfbf9;color:#15151a;margin-top:-4px;padding:34px 30px 22px;position:relative;
+  border-radius:0 0 12px 12px;box-shadow:0 34px 80px rgba(0,0,0,.55);transform:rotate(-1deg)}
+.ticket::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;
+  background:linear-gradient(90deg,#fbfbf9 5px,transparent 5px);background-size:14px 8px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #15151a;padding-bottom:10px}
+.thead b{font-family:'Poppins',sans-serif;font-size:14px;font-weight:700;letter-spacing:.04em}
+.thead span{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:#c41e23}
+.h2{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600;margin:16px 0 2px}
+.hsub{font-size:10.5px;color:#a3a3ad;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:700;letter-spacing:.12em;color:#7c7c88;margin-bottom:15px}
+.field input{height:38px;border:0;border-bottom:2px dashed #c9c7c4;background:transparent;padding:0 2px;
+  font-size:13px;font-weight:500;color:#15151a;outline:none;transition:border-color .2s ease}
+.field input:focus{border-bottom-color:#e8262c;border-bottom-style:solid}
+.btn{width:100%;height:44px;border:0;border-radius:10px;background:#15151a;color:#fbfbf9;margin-top:6px;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;
+  box-shadow:0 10px 24px rgba(21,21,26,.28)}
+.tsep{border-top:2px dashed #c9c7c4;margin:16px 0 10px}
+.tfoot{font-size:9.5px;letter-spacing:.08em;color:#a3a3ad;text-align:center}
+.stamp{position:absolute;right:-26px;bottom:38px;width:86px;height:86px;border-radius:50%;border:3px solid #e8262c;
+  color:#e8262c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  transform:rotate(-12deg);background:rgba(251,251,249,.6);box-shadow:0 10px 26px rgba(232,38,44,.25)}
+.stamp b{font-family:'Poppins',sans-serif;font-size:12.5px;letter-spacing:.1em}
+.stamp small{font-size:8px;letter-spacing:.2em;font-weight:700}
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+<div class="glow" id="glow"></div>
+<div class="stage">
+  <div class="left">
+    <div class="brandrow">
+      <div class="logo">F</div>
+      <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+    </div>
+    <div class="word" id="w">
+      <span>F</span><span>R</span><span>A</span><span>T</span><span>E</span><span>L</span><span>L</span><span>I</span><span class="ap">'</span><span>S</span>
+    </div>
+    <div class="tag">El pulso del turno,<br>en una sola pantalla.</div>
+    <div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+  </div>
+  <div class="right">
+    <div class="wheel">
+      <div class="rod"></div>
+      <div class="ticket">
+        <div class="thead"><b>FRATELLI'S</b><span>COMANDA · N° 000231</span></div>
+        <div class="h2">Ingresa al sistema</div>
+        <div class="hsub">Gestión integral · Turno vigente</div>
+        <label class="field">USUARIO O CORREO
+          <input type="text" value="maick o tu@fratellis.pe" readonly>
+        </label>
+        <label class="field">CONTRASEÑA
+          <input type="password" value="••••••••" readonly>
+        </label>
+        <button class="btn">INGRESAR</button>
+        <div class="tsep"></div>
+        <div class="tfoot">SOLO PERSONAL AUTORIZADO · RBAC MULTI-ROL</div>
+        <div class="stamp"><b>TURNO</b><small>NOCTURNO</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('embers'), x = c.getContext('2d');
+let W, H; function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', size);
+const R = 6.283, P = [], B = [];
+for (let i = 0; i < 70; i++) P.push({ x: Math.random()*1440, y: H + Math.random()*400, r: .8+Math.random()*2.2,
+  v: .25+Math.random()*.8, w: Math.random()*R, a: .25+Math.random()*.5 });
+const letters = [...document.querySelectorAll('#w span')];
+let mx = -1, my = -1;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY;
+  document.getElementById('glow').style.left = mx + 'px';
+  document.getElementById('glow').style.top = my + 'px';
+  letters.forEach(s => {
+    const r = s.getBoundingClientRect(), d = Math.hypot(mx-(r.left+r.width/2), my-(r.top+r.height/2));
+    if (d < 170 && !s.classList.contains('hot')) {
+      s.classList.remove('warm'); s.classList.add('hot');
+      for (let k = 0; k < 7; k++) B.push({
+        x: r.left + Math.random()*r.width, y: r.top + r.height*.2 + Math.random()*r.height*.6,
+        vx: (Math.random()-.5)*1.4, vy: -(1+Math.random()*1.6), r: 1+Math.random()*2, life: 1 });
+      setTimeout(() => { s.classList.remove('hot'); s.classList.add('warm');
+        setTimeout(() => s.classList.remove('warm'), 2300); }, 260);
+    }
+  });
+});
+(function t(){
+  x.clearRect(0,0,W,H);
+  for (const p of P) { p.y -= p.v; p.w += .02; p.x += Math.sin(p.w)*.3;
+    if (p.y < -20) { p.y = H+20; p.x = Math.random()*W; }
+    const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+    g.addColorStop(0,'rgba(232,38,44,'+p.a+')'); g.addColorStop(1,'rgba(232,38,44,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r*4,0,R); x.fill(); }
+  for (let i = B.length-1; i >= 0; i--) { const b = B[i];
+    b.x += b.vx; b.y += b.vy; b.vy += .015; b.life -= .02;
+    if (b.life <= 0) { B.splice(i,1); continue; }
+    const g = x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*5);
+    g.addColorStop(0,'rgba(255,110,60,'+(b.life*.9)+')'); g.addColorStop(1,'rgba(232,38,44,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(b.x,b.y,b.r*5,0,R); x.fill(); }
+  requestAnimationFrame(t);
+})();
+</script>
+</body>
+</html>

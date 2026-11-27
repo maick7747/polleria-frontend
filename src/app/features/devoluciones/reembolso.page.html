@@ -34,12 +34,12 @@
             </div>
             <div class="campo campo--sm">
               <span class="campo__label">Autoriza</span>
-              <strong class="dato">Dueño / Admin</strong>
+              <strong class="dato">DueÃ±o / Admin</strong>
             </div>
           </div>
 
-          <span class="campo__label">Método de devolución</span>
-          <div class="chips" role="group" aria-label="Método de devolución">
+          <span class="campo__label">MÃ©todo de devoluciÃ³n</span>
+          <div class="chips" role="group" aria-label="MÃ©todo de devoluciÃ³n">
             @for (m of metodos; track m.id) {
               <button
                 type="button"
@@ -100,7 +100,7 @@
 
         <div class="nota">
           <app-icon name="warning-circle" [size]="13" />
-          El comprobante original se mantiene · el reembolso se registra como egreso de caja
+          El comprobante original se mantiene Â· el reembolso se registra como egreso de caja
         </div>
       </div>
     </app-panel>
@@ -123,7 +123,7 @@
         <span class="confirmar__sep"></span>
 
         <div class="confirmar__row">
-          <span>Método</span>
+          <span>MÃ©todo</span>
           <strong>{{ textoMetodo(metodo()) }}</strong>
         </div>
         <div class="confirmar__row">
@@ -165,7 +165,7 @@
   </div>
 
   <section class="recientes">
-    <app-section-header title="Reembolsos del día" [meta]="reembolsosMeta()" />
+    <app-section-header title="Reembolsos del dÃ­a" [meta]="reembolsosMeta()" />
 
     <div class="tabla">
       <div class="tabla__head">
@@ -193,7 +193,7 @@
           <app-empty-state
             icon="money"
             title="Sin reembolsos"
-            description="No hay reembolsos registrados en el día."
+            description="No hay reembolsos registrados en el dÃ­a."
           />
         </div>
       }
@@ -201,8 +201,8 @@
   </section>
 
   <div class="pie">
-    <span>Todo reembolso exige aprobación del Dueño/Admin y queda en el historial</span>
-    <span>Comprobante SUNAT simulado · método: efectivo, tarjeta, Yape, Plin</span>
+    <span>Todo reembolso exige aprobaciÃ³n del DueÃ±o/Admin y queda en el historial</span>
+    <span>Comprobante SUNAT simulado Â· mÃ©todo: efectivo, tarjeta, Yape, Plin</span>
   </div>
 
   @if (toast()) {

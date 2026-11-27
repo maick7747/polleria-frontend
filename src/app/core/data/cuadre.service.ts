@@ -61,6 +61,7 @@ export interface CuadreHistorialFila {
   diferencia: number | null;
   observaciones: string;
   cerradoPor: string;
+  reabiertoEn?: string | null;
 }
 
 const HISTORIAL_DEMO: readonly CuadreHistorialFila[] = [
@@ -108,6 +109,7 @@ const mapaCuadre = (dto: CuadreDto): CuadreHistorialFila => ({
     dto.diferencia === null || dto.diferencia === undefined ? null : Number(dto.diferencia),
   observaciones: dto.observaciones ?? '',
   cerradoPor: dto.usuario_cierre_id ? `Usuario #${dto.usuario_cierre_id}` : '—',
+  reabiertoEn: dto.reabierto_en ?? null,
 });
 
 @Injectable({ providedIn: 'root' })
@@ -141,6 +143,15 @@ export class CuadreService {
   readonly totalEgresos = signal<number>(225);
   readonly efectivoContado = signal<number>(0);
   readonly pagosDigitales = signal<number>(0);
+  readonly hayConteo = signal<boolean>(false);
+  readonly ultimoCierre = signal<{
+    efectivoContado: number;
+    pagosDigitales: number;
+    totalReal: number;
+    diferencia: number;
+    fechaCierre: string | null;
+    observaciones: string;
+  } | null>(null);
   readonly fechaApertura = signal<string>('2026-10-14T11:00:00-05:00');
   readonly fechaCierre = signal<string | null>(null);
 
@@ -160,8 +171,8 @@ export class CuadreService {
     round2(this.efectivoContado() + this.pagosDigitales()),
   );
 
-  readonly diferencia = computed<number>(() =>
-    round2(this.totalReal() - this.montoEsperado()),
+  readonly diferencia = computed<number | null>(() =>
+    this.hayConteo() ? round2(this.totalReal() - this.montoEsperado()) : null,
   );
 
   async cargar(silencioso = false): Promise<boolean> {
@@ -186,6 +197,8 @@ export class CuadreService {
         this.reabiertoEn.set(null);
         this.motivoReapertura.set(null);
         this.fechaCierre.set(null);
+        this.hayConteo.set(false);
+        this.ultimoCierre.set(null);
         this.totalVentas.set(0);
         this.ventasEfectivo.set(0);
         this.ventasDigital.set(0);
@@ -295,25 +308,24 @@ export class CuadreService {
     this.totalEgresos.update((actual) => round2(actual + monto));
   }
 
-  async cerrar(efectivoContado: number, pagosDigitales: number): Promise<boolean> {
+  async cerrar(
+    efectivoContado: number,
+    pagosDigitales: number,
+    observaciones = '',
+  ): Promise<boolean> {
     if (USE_API) {
       if (this.cuadreId() === null) {
         await this.cargar();
       }
       const id = this.cuadreId();
       if (id !== null) {
-        const diferencia = round2(
-          efectivoContado + pagosDigitales - this.montoEsperado(),
-        );
+        const obs = observaciones.trim();
         try {
           const dto = await firstValueFrom(
             this.api.post<CuadreDto>(`/cuadre-caja/${id}/cierre`, {
               efectivo_contado: efectivoContado,
               pagos_digitales: pagosDigitales,
-              observaciones:
-                Math.abs(diferencia) > 0.009
-                  ? `Cierre desde la app · diferencia ${diferencia.toFixed(2)}`
-                  : null,
+              observaciones: obs ? obs : null,
             }),
           );
           this.aplicar(dto);
@@ -439,9 +451,35 @@ export class CuadreService {
     this.ventasEfectivo.set(dto.resumen?.ventas_efectivo ?? 0);
     this.ventasDigital.set(dto.resumen?.ventas_digital ?? 0);
     this.totalEgresos.set(dto.resumen?.total_egresos ?? dto.total_egresos);
-    this.efectivoContado.set(dto.efectivo_contado ?? 0);
-    this.pagosDigitales.set(dto.pagos_digitales);
     this.fechaApertura.set(dto.fecha_apertura);
     this.fechaCierre.set(dto.fecha_cierre ?? null);
+
+    // Una caja reabierta conserva el último cierre para el historial, pero el
+    // formulario arranca vacío: no se debe mostrar un faltante calculado con
+    // el conteo viejo ni con ceros (hallazgo A1-H08).
+    const tieneCierre = dto.fecha_cierre !== null && dto.fecha_cierre !== undefined;
+    const reabierta = dto.estado === 'abierta' && Boolean(dto.reabierto_en) && tieneCierre;
+    this.ultimoCierre.set(
+      reabierta
+        ? {
+            efectivoContado: Number(dto.efectivo_contado ?? 0),
+            pagosDigitales: Number(dto.pagos_digitales ?? 0),
+            totalReal: Number(dto.total_real ?? 0),
+            diferencia: Number(dto.diferencia ?? 0),
+            fechaCierre: dto.fecha_cierre ?? null,
+            observaciones: dto.observaciones ?? '',
+          }
+        : null,
+    );
+
+    if (dto.estado === 'abierta') {
+      this.efectivoContado.set(0);
+      this.pagosDigitales.set(0);
+      this.hayConteo.set(false);
+    } else {
+      this.efectivoContado.set(dto.efectivo_contado ?? 0);
+      this.pagosDigitales.set(dto.pagos_digitales ?? 0);
+      this.hayConteo.set(true);
+    }
   }
 }

@@ -49,6 +49,7 @@ export interface ActivoEntrada {
   garantiaMeses?: number;
   observaciones?: string;
   imagenUrl?: string;
+  motivoBaja?: string;
 }
 
 export interface MantenimientoEntrada {
@@ -470,7 +471,10 @@ export class ActivosService {
     );
     if (USE_API) {
       void firstValueFrom(
-        this.api.patch<ActivoDto>(`/activos/${activoId}`, { estado: 'dado_de_baja' }),
+        this.api.patch<ActivoDto>(`/activos/${activoId}`, {
+          estado: 'dado_de_baja',
+          motivo_baja: motivo,
+        }),
       ).catch(() => undefined);
     }
   }
@@ -589,6 +593,9 @@ export class ActivosService {
     }
     if (entrada.estado !== undefined) {
       cuerpo['estado'] = entrada.estado;
+    }
+    if (entrada.motivoBaja !== undefined) {
+      cuerpo['motivo_baja'] = entrada.motivoBaja;
     }
     if (entrada.proveedor !== undefined) {
       cuerpo['proveedor'] = entrada.proveedor;

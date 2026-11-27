@@ -196,7 +196,7 @@ export class ComprasPage {
       : 0,
   );
 
-  readonly totalManual = computed<number>(() => round2(this.subtotalManual() + this.igvManual()));
+  readonly totalManual = computed<number>(() => this.subtotalManual());
 
   /**
    * Cobertura mínima de los insumos sugeridos: mínimo de
@@ -493,6 +493,12 @@ export class ComprasPage {
   }
 
   async recibir(orden: OrdenCompra): Promise<void> {
+    const confirmado = window.confirm(
+      `¿Recibir ${orden.codigo} por ${this.moneda(orden.total)}? Se sumará el stock de sus ítems y no se puede deshacer desde esta pantalla.`,
+    );
+    if (!confirmado) {
+      return;
+    }
     const ok = await this.compras.recibir(orden.id);
     this.mostrarToast(
       ok ? `Compra ${orden.codigo} recibida` : (this.compras.error() ?? 'No se pudo recibir'),
@@ -504,7 +510,12 @@ export class ComprasPage {
     if (motivo === null) {
       return;
     }
-    const ok = await this.compras.cancelar(orden.id, motivo.trim() || undefined);
+    const limpio = motivo.trim();
+    if (limpio.length < 5) {
+      this.mostrarToast('El motivo de cancelación es obligatorio (mínimo 5 caracteres).');
+      return;
+    }
+    const ok = await this.compras.cancelar(orden.id, limpio);
     this.mostrarToast(
       ok ? `Compra ${orden.codigo} cancelada` : (this.compras.error() ?? 'No se pudo cancelar'),
     );
@@ -545,7 +556,7 @@ export class ComprasPage {
 
   textoOrden(estado: EstadoOrden): string {
     if (estado === 'enviada') {
-      return 'Enviada';
+      return 'Ordenada';
     }
     if (estado === 'recibida') {
       return 'Recibida';

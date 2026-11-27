@@ -2,11 +2,18 @@
   <div actions class="header-actions">
     <span class="live" [class.live--stale]="!actualizadoReciente()">
       <span class="live__dot"></span>
-      Actualizado {{ actualizado() }} · {{ pedidosActivos() }} pedidos abiertos
+      Actualizado {{ actualizado() }}
+      @if (puedePedidos()) {
+        · {{ pedidosActivos() }} pedidos abiertos
+      } @else {
+        · vista de supervisión
+      }
     </span>
-    <app-button variant="dark" icon="cash-register" routerLink="/cerrar-cuenta">
-      Cerrar caja
-    </app-button>
+    @if (puedeCaja()) {
+      <app-button variant="dark" icon="cash-register" routerLink="/cerrar-cuenta">
+        Cerrar caja
+      </app-button>
+    }
   </div>
 
   @if (error()) {
@@ -69,30 +76,57 @@
       <div class="hero__grow"></div>
 
       <div class="hero__stats">
-        <app-stat
-          icon="clipboard-text"
-          label="Pedidos activos"
-          [value]="pedidosActivos().toString()"
-          [hint]="
-            desglose().local + ' local · ' + desglose().delivery + ' delivery · ' + desglose().apps + ' apps'
-          "
-        />
+        @if (puedePedidos()) {
+          <app-stat
+            icon="clipboard-text"
+            label="Pedidos activos"
+            [value]="pedidosActivos().toString()"
+            [hint]="
+              desglose().local + ' local · ' + desglose().delivery + ' delivery · ' + desglose().apps + ' apps'
+            "
+          />
+        } @else {
+          <app-stat
+            icon="clipboard-text"
+            label="Pedidos activos"
+            value="—"
+            hint="No disponible para tu rol"
+          />
+        }
         <span class="hero__stat-sep"></span>
-        <app-stat
-          icon="package"
-          tone="warning"
-          label="Stock bajo"
-          [value]="stockBajo().toString()"
-          [hint]="nombresStockBajo()"
-        />
+        @if (puedeInventario()) {
+          <app-stat
+            icon="package"
+            tone="warning"
+            label="Stock bajo"
+            [value]="stockBajo().toString()"
+            [hint]="nombresStockBajo()"
+          />
+        } @else {
+          <app-stat
+            icon="package"
+            label="Stock bajo"
+            value="—"
+            hint="No disponible para tu rol"
+          />
+        }
         <span class="hero__stat-sep"></span>
-        <app-stat
-          icon="trash"
-          tone="brand"
-          label="Mermas hoy"
-          [value]="'S/ ' + mermasMonto()"
-          [hint]="registrosMerma() + ' registros · ' + turno()"
-        />
+        @if (puedeMerma()) {
+          <app-stat
+            icon="trash"
+            tone="brand"
+            label="Mermas hoy"
+            [value]="'S/ ' + mermasMonto()"
+            [hint]="registrosMerma() + ' registros · ' + turno()"
+          />
+        } @else {
+          <app-stat
+            icon="trash"
+            label="Mermas hoy"
+            value="—"
+            hint="No disponible para tu rol"
+          />
+        }
       </div>
     </div>
   </app-panel>
@@ -185,41 +219,43 @@
       </div>
     </div>
 
-    <app-dark-panel class="comandas">
-      <div class="comandas__inner">
-        <header class="comandas__head">
-          <div class="comandas__title">
-            <span class="comandas__bar"></span>
-            <h2>Comandas</h2>
-          </div>
-          <span class="comandas__meta">{{ comandas().length }} de {{ pedidosActivos() }} abiertas</span>
-        </header>
-
-        <div class="comandas__list">
-          @for (comanda of comandas(); track comanda.id) {
-            <div class="comanda">
-              <div class="comanda__left">
-                <div class="comanda__top">
-                  <span class="comanda__num">{{ comanda.numero }}</span>
-                  <span [class]="'dchip dchip--' + comanda.estadoTono">{{ comanda.estado }}</span>
-                </div>
-                <span class="comanda__sub">{{ comanda.detalle }}</span>
-              </div>
-              <div class="comanda__right">
-                <span class="comanda__monto">S/ {{ comanda.monto.toFixed(2) }}</span>
-                <span class="comanda__hora">{{ comanda.hora }}</span>
-              </div>
+    @if (puedePedidos()) {
+      <app-dark-panel class="comandas">
+        <div class="comandas__inner">
+          <header class="comandas__head">
+            <div class="comandas__title">
+              <span class="comandas__bar"></span>
+              <h2>Comandas</h2>
             </div>
-          }
+            <span class="comandas__meta">{{ comandas().length }} de {{ pedidosActivos() }} abiertas</span>
+          </header>
+
+          <div class="comandas__list">
+            @for (comanda of comandas(); track comanda.id) {
+              <div class="comanda">
+                <div class="comanda__left">
+                  <div class="comanda__top">
+                    <span class="comanda__num">{{ comanda.numero }}</span>
+                    <span [class]="'dchip dchip--' + comanda.estadoTono">{{ comanda.estado }}</span>
+                  </div>
+                  <span class="comanda__sub">{{ comanda.detalle }}</span>
+                </div>
+                <div class="comanda__right">
+                  <span class="comanda__monto">S/ {{ comanda.monto.toFixed(2) }}</span>
+                  <span class="comanda__hora">{{ comanda.hora }}</span>
+                </div>
+              </div>
+            }
+          </div>
+
+          <div class="comandas__spacer"></div>
+
+          <a class="comandas__link" routerLink="/pedidos">
+            Ver todos los pedidos
+            <app-icon name="arrow-right" [size]="13" />
+          </a>
         </div>
-
-        <div class="comandas__spacer"></div>
-
-        <a class="comandas__link" routerLink="/comandas">
-          Ver todas las comandas
-          <app-icon name="arrow-right" [size]="13" />
-        </a>
-      </div>
-    </app-dark-panel>
+      </app-dark-panel>
+    }
   </section>
 </app-shell>

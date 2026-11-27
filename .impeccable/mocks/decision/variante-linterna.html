@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Variante C · Linterna de brasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@800;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#0d0d11;font-family:'Inter',system-ui,sans-serif;color:#fff}
+#embers{position:absolute;inset:0;z-index:0}
+.stage{position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:1fr 430px;padding:64px 64px 48px;gap:40px}
+.left{display:flex;flex-direction:column;justify-content:center;gap:28px;user-select:none}
+.ghost{position:relative}
+.ghost .off{font-family:'Poppins',sans-serif;font-weight:800;font-size:112px;line-height:.98;letter-spacing:-5px;
+  color:transparent;-webkit-text-stroke:1px #26262e}
+.ghost .lit{position:absolute;inset:0;font-family:'Poppins',sans-serif;font-weight:800;font-size:112px;line-height:.98;
+  letter-spacing:-5px;color:#e8262c;text-shadow:0 0 60px rgba(232,38,44,.35);
+  -webkit-mask-image:radial-gradient(circle 240px at var(--mx,-500px) var(--my,-500px),#000 0%,rgba(0,0,0,.7) 45%,transparent 72%);
+  mask-image:radial-gradient(circle 240px at var(--mx,-500px) var(--my,-500px),#000 0%,rgba(0,0,0,.7) 45%,transparent 72%)}
+.ghost .off .ap,.ghost .lit .ap{color:#e8262c;-webkit-text-stroke:0}
+.sub{font-family:'Poppins',sans-serif;font-weight:700;font-size:30px;letter-spacing:-.6px;color:transparent;
+  -webkit-text-stroke:1px #33333d}
+.ring{position:absolute;width:480px;height:480px;border-radius:50%;pointer-events:none;z-index:1;
+  transform:translate(-50%,-50%);left:-999px;
+  background:radial-gradient(circle,rgba(232,38,44,.14),rgba(232,38,44,.05) 45%,transparent 68%)}
+.tag p{font-size:13.5px;line-height:1.65;color:#8a8a94;max-width:440px}
+.hint{font-size:11px;color:#4a4a55;letter-spacing:.14em;font-weight:600}
+.meta{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#6f6f7a}
+.panel{align-self:center;background:#1b1b21;border:1px solid #2a2a32;border-radius:20px;padding:32px;box-shadow:0 30px 70px rgba(0,0,0,.5);z-index:2}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:44px;height:44px;border-radius:12px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:19px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:17px;font-weight:600}
+.brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600}
+.panel .sub2{font-size:11px;color:#8a8a94;margin:4px 0 20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#c7c7cf;margin-bottom:13px}
+.field input{height:45px;border:1px solid #2a2a32;border-radius:12px;padding:0 13px;background:#15151a;color:#fff;font-size:13px;outline:none}
+.btn{width:100%;height:45px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600}
+.foot{margin-top:15px;font-size:10.5px;color:#6f6f7a;text-align:center}
+.addr{position:absolute;bottom:40px;left:64px;z-index:2;font-size:11px;color:#6f6f7a}
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+<div class="ring" id="ring"></div>
+<div class="stage">
+  <div class="left">
+    <div class="ghost" id="g">
+      <div class="off">FRATELLI'S<br>EL PULSO DEL<br>TURNO</div>
+      <div class="lit" aria-hidden="true">FRATELLI'S<br>EL PULSO DEL<br>TURNO</div>
+    </div>
+    <div class="tag"><p>Pasa la brasa por la marca: la linterna de fuego revela el nombre y el pulso.
+    Lo que toca, se enciende; lo que deja, vuelve a la sombra.</p></div>
+    <div class="hint">MUEVE EL CURSOR SOBRE LA MARCA APAGADA</div>
+    <div class="meta">RESTAURANTE · EL TAMBO, HUANCAYO</div>
+  </div>
+  <div class="panel">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div><b>Fratelli's</b><small>RESTAURANTE · HUANCAYO</small></div>
+    </div>
+    <h2>Ingresa al sistema</h2>
+    <div class="sub2">Gestión integral · Fratelli's Restaurante</div>
+    <label class="field">Usuario o correo
+      <input type="text" value="maick o tu@fratellis.pe" readonly>
+    </label>
+    <label class="field">Contraseña
+      <input type="password" value="••••••••" readonly>
+    </label>
+    <button class="btn">Ingresar</button>
+    <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+  </div>
+</div>
+<div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+<script>
+const c = document.getElementById('embers'), x = c.getContext('2d');
+let W, H; function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', size);
+const R = 6.283, P = [];
+for (let i = 0; i < 60; i++) P.push({ x: Math.random()*1440, y: H + Math.random()*400, r: .7+Math.random()*2,
+  v: .2+Math.random()*.7, w: Math.random()*R, a: .2+Math.random()*.45 });
+addEventListener('mousemove', e => {
+  document.documentElement.style.setProperty('--mx', e.clientX + 'px');
+  document.documentElement.style.setProperty('--my', e.clientY + 'px');
+  const r = document.getElementById('ring');
+  r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+});
+(function t(){
+  x.clearRect(0,0,W,H);
+  for (const p of P) { p.y -= p.v; p.w += .02; p.x += Math.sin(p.w)*.25;
+    if (p.y < -20) { p.y = H+20; p.x = Math.random()*W; }
+    const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+    g.addColorStop(0,'rgba(232,38,44,'+p.a+')'); g.addColorStop(1,'rgba(232,38,44,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r*4,0,R); x.fill(); }
+  requestAnimationFrame(t);
+})();
+</script>
+</body>
+</html>

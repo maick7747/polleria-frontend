@@ -1,0 +1,60 @@
+{
+  "title": "Rediseño del login · Fratelli's",
+  "question": "El roll repartió 3 composiciones para el nuevo login (el mundo de marca queda fijo: rojo, tinta, Poppins/Inter). Elige la que construiré.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Cartel encendido",
+      "kicker": "THE ROLL",
+      "lineage": "el letrero encendido del local de noche",
+      "thesis": "El login es la fachada nocturna del restaurante: el local encendido y su letrero con el pulso real del negocio.",
+      "palette": ["#15151a", "#e8262c", "#ffffff", "#8a8a94"],
+      "materials": ["tinta profunda", "luz cálida de letrero", "ticker LED"],
+      "viewport": "Escenario tinta a sangre; panel de letrero con la marca y el ticker de datos reales a la izquierda, puerta blanca con el formulario a la derecha bañada por la luz roja.",
+      "risk": "Si la luz se vuelve neón de bordes, cae en el cliché negro+neón; debe ser luz de letrero, no neón.",
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "dealt-mesa",
+      "kind": "dealt",
+      "label": "Mesa puesta",
+      "lineage": "la mesa servida antes de abrir",
+      "thesis": "Entrar al sistema es sentarse a la mesa: el formulario es el plato del día sobre un mantel individual oscuro.",
+      "palette": ["#f4f4f6", "#15151a", "#ffffff", "#e8262c"],
+      "materials": ["mantel individual de tinta", "cubiertos dibujados", "servilleta roja"],
+      "viewport": "Escenario claro; la vista superior de una mesa puesta: cubiertos flanqueando un mantel oscuro que lleva el formulario, meta del turno arriba.",
+      "risk": "Si los cubiertos quedan decorativos y tímidos, se lee como clipart de restaurante.",
+      "html": ".impeccable/mocks/decision/dealt-mesa.html"
+    },
+    {
+      "id": "dealt-puerta",
+      "kind": "dealt",
+      "label": "Puerta monumental",
+      "lineage": "la puerta del salón al abrir",
+      "thesis": "La marca a escala arquitectónica: el nombre recortado por el borde y el formulario como una puerta en arco.",
+      "palette": ["#15151a", "#ffffff", "#e8262c", "#2a2a32"],
+      "materials": ["display Poppins monumental", "arco de puerta", "píldoras de pulso"],
+      "viewport": "FRATELLI'S recortado por el borde derecho del lienzo; panel-formulario en arco centrado a la derecha; fila de pulso real abajo a la izquierda.",
+      "risk": "El card centrado es el patrón por defecto del rubro; solo la escala monumental lo salva de lo genérico.",
+      "html": ".impeccable/mocks/decision/dealt-puerta.html"
+    },
+    {
+      "id": "challenger-fmodular",
+      "kind": "challenger",
+      "catalogId": "crouwel-grid-specimen",
+      "label": "F modular",
+      "verdict": "competitive",
+      "lineage": "la letra construida sobre retícula visible (Crouwel)",
+      "thesis": "Todo el login se dibuja sobre una retícula visible y la F de la marca se construye celda por celda con ella.",
+      "palette": ["#ffffff", "#e8262c", "#15151a", "#e7e7ec"],
+      "materials": ["retícula visible", "celdas rojas", "una diagonal rebelde"],
+      "case": "Gana en oficio: la F es literalmente el logo del cliente construido con la retícula; empata en claridad.",
+      "risk": "Leer tutorial de diseño si la retícula no ordena también el formulario.",
+      "html": ".impeccable/mocks/decision/challenger-fmodular.html"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": true },
+  "steer": true
+}

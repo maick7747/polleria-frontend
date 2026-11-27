@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cartel encendido</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#15151a;color:#fff;position:relative}
+.glow{position:absolute;left:560px;top:0;width:880px;height:900px;
+  background:radial-gradient(ellipse 640px 560px at 0% 44%,rgba(232,38,44,.16),transparent 68%);pointer-events:none}
+.stage{position:relative;display:grid;grid-template-columns:740px 1fr;height:100%;padding:64px 64px 52px 72px;z-index:1}
+.sign-wrap{display:flex;flex-direction:column;gap:24px;min-width:0}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700;flex:0 0 48px}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600;letter-spacing:-.2px}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.sign{flex:1;border:1px solid #2a2a32;border-radius:18px;background:#101014;padding:48px 52px 0;
+  display:flex;flex-direction:column;position:relative;overflow:hidden}
+.sign::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(232,38,44,.10),transparent 34%);pointer-events:none}
+.sign h1{font-family:'Poppins',sans-serif;font-size:52px;font-weight:600;line-height:1.06;letter-spacing:-1.6px;color:#fff}
+.sign h1 em{font-style:normal;color:#e8262c;font-weight:700}
+.sign p{max-width:430px;margin-top:18px;font-size:13.5px;line-height:1.65;color:#8a8a94}
+.ticker{margin-top:auto;border-top:1px solid #2a2a32;padding:18px 0 20px}
+.ticker span{display:block;font-size:10px;font-weight:600;letter-spacing:.16em;color:#6f6f7a;margin-bottom:8px}
+.ticker strong{font-size:15px;font-weight:600;letter-spacing:.03em;color:#e8262c;white-space:nowrap}
+.sign-foot{font-size:11px;color:#6f6f7a}
+.door{display:flex;align-items:center;justify-content:center;position:relative;height:100%}
+.panel{width:400px;background:#fff;border-radius:20px;padding:36px;color:#15151a;position:relative;
+  box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.panel::after{content:'';position:absolute;inset:0;border-radius:20px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(232,38,44,.09),transparent 26%)}
+.panel h2{font-family:'Poppins',sans-serif;font-size:21px;font-weight:600;letter-spacing:-.4px}
+.panel .sub{font-size:11.5px;color:#a3a3ad;margin:4px 0 22px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#7c7c88;margin-bottom:14px}
+.field input{height:46px;border:1px solid #e7e7ec;border-radius:12px;padding:0 13px;background:#fbfbfd;
+  font-size:13px;color:#15151a;outline:none}
+.btn{width:100%;height:46px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600;letter-spacing:.02em;margin-top:8px;cursor:pointer}
+.foot{margin-top:18px;font-size:11px;color:#a3a3ad;text-align:center}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="stage">
+  <div class="sign-wrap">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+    </div>
+    <div class="sign">
+      <h1>El pulso del turno,<br><em>encendido</em> desde la puerta.</h1>
+      <p>Ventas, cocina, delivery, inventario y caja en un mismo lugar. Sin pago inmediato:
+      la cuenta se cierra al final, una sola vez.</p>
+      <div class="ticker">
+        <span>AYER · CIERRE DE CAJA · DIF. S/ 0.00</span>
+        <strong>S/ 210.00 · 10 MESAS · KDS AL DÍA · TURNO 11:00–22:00</strong>
+      </div>
+    </div>
+    <div class="sign-foot">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+  </div>
+  <div class="door">
+    <div class="panel">
+      <h2>Ingresa al sistema</h2>
+      <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+      <label class="field">Usuario o correo
+        <input type="text" value="maick o tu@fratellis.pe" readonly>
+      </label>
+      <label class="field">Contraseña
+        <input type="password" value="••••••••" readonly>
+      </label>
+      <button class="btn">Ingresar</button>
+      <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

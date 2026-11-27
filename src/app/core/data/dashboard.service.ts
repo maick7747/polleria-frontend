@@ -5,7 +5,8 @@ import { ApiClient } from '../api/api.client';
 import { USE_API } from '../api/api.config';
 import { mensajeError } from '../api/api.helpers';
 import type { DashboardDto } from '../api/api.types';
-import { fechaCorta, horaActual, round2, turnoActual } from '../utils/format';
+import { fechaCorta, horaActual, turnoActual } from '../utils/format';
+import { AuthService } from '../auth/auth.service';
 import { CocinaService } from './cocina.service';
 import { CuentasService } from './cuentas.service';
 import { InventarioService } from './inventario.service';
@@ -33,11 +34,31 @@ const KPIS_VACIOS: KpiResumen = {
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
   private readonly api = inject(ApiClient);
+  private readonly auth = inject(AuthService);
   private readonly pedidos = inject(PedidosService);
   private readonly inventario = inject(InventarioService);
   private readonly merma = inject(MermaService);
   private readonly cuentas = inject(CuentasService);
   private readonly cocina = inject(CocinaService);
+
+  // El Dashboard es la pantalla de Dueño/Admin y Admin. El Admin administra
+  // compras, gastos, activos, reportes y configuración, pero NO la operación
+  // diaria (KDS, caja, inventario, merma). Antes la pantalla llamaba a esos
+  // endpoints y mostraba 403 + ceros contradictorios (A5-H07).
+  readonly puedePedidos = computed<boolean>(
+    () =>
+      this.auth.hasPermission('cocina.kds') ||
+      this.auth.hasPermission('venta.registrar') ||
+      this.auth.hasPermission('caja.cobrar'),
+  );
+  readonly puedeInventario = computed<boolean>(() =>
+    this.auth.hasPermission('inventario.gestionar'),
+  );
+  readonly puedeMerma = computed<boolean>(() => this.auth.hasPermission('merma.gestionar'));
+  readonly puedeCaja = computed<boolean>(
+    () =>
+      this.auth.hasPermission('caja.cuadrar') || this.auth.hasPermission('caja.cobrar'),
+  );
 
   readonly cargando = signal<boolean>(false);
   readonly error = signal<string | null>(null);
@@ -59,9 +80,6 @@ export class DashboardService {
 
   readonly comandas = computed<ComandaResumen[]>(() =>
     this.cocina.comandas().slice(0, 4).map((comanda) => {
-      const monto = round2(
-        comanda.items.reduce((suma, item) => suma + item.subtotal, 0),
-      );
       return {
         id: comanda.pedidoId,
         numero: comanda.numero,
@@ -77,7 +95,7 @@ export class DashboardService {
             : 'warning',
         canal: comanda.origen,
         detalle: `${comanda.origen} · ${comanda.referencia}`,
-        monto,
+        monto: comanda.total,
         hora: comanda.creadoEn.slice(11, 16),
       };
     }),
@@ -131,13 +149,14 @@ export class DashboardService {
 
   async cargarDatos(): Promise<void> {
     this.error.set(null);
-    const [dashboardOk, pedidosOk, cuentasOk, inventarioOk] = await Promise.all([
+    const [dashboardOk, pedidosOk, cuentasOk, inventarioOk, mermaOk] = await Promise.all([
       this.cargar(),
-      this.pedidos.cargarKds(),
-      this.cuentas.cargar(),
-      this.inventario.cargar(),
+      this.puedePedidos() ? this.pedidos.cargarKds() : Promise.resolve(true),
+      this.puedeCaja() ? this.cuentas.cargar() : Promise.resolve(true),
+      this.puedeInventario() ? this.inventario.cargar() : Promise.resolve(true),
+      this.puedeMerma() ? this.merma.cargar({}, true) : Promise.resolve(true),
     ]);
-    if (!dashboardOk || !pedidosOk || !cuentasOk || !inventarioOk) {
+    if (!dashboardOk || !pedidosOk || !cuentasOk || !inventarioOk || !mermaOk) {
       this.error.set(
         this.error() ?? 'No se pudieron cargar todos los datos del turno. Reintenta.',
       );
@@ -169,13 +188,14 @@ export class DashboardService {
     }
     this.refrescando = true;
     try {
-      const [dashboardOk, pedidosOk, cuentasOk, inventarioOk] = await Promise.all([
+      const [dashboardOk, pedidosOk, cuentasOk, inventarioOk, mermaOk] = await Promise.all([
         this.solicitarDashboard(true),
-        this.pedidos.cargarKds(),
-        this.cuentas.cargar(true),
-        this.inventario.cargar(),
+        this.puedePedidos() ? this.pedidos.cargarKds() : Promise.resolve(true),
+        this.puedeCaja() ? this.cuentas.cargar(true) : Promise.resolve(true),
+        this.puedeInventario() ? this.inventario.cargar() : Promise.resolve(true),
+        this.puedeMerma() ? this.merma.cargar({}, true) : Promise.resolve(true),
       ]);
-      if (dashboardOk && pedidosOk && cuentasOk && inventarioOk) {
+      if (dashboardOk && pedidosOk && cuentasOk && inventarioOk && mermaOk) {
         this.error.set(null);
       } else if (this.primeraCarga) {
         this.error.set(

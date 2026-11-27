@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Variante A · Brasas con memoria</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden;background:#15151a;font-family:'Inter',system-ui,sans-serif;color:#fff}
+#embers{position:absolute;inset:0;z-index:0}
+.glow{position:absolute;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(232,38,44,.15),transparent 60%);transform:translate(-50%,-50%);left:-999px}
+.stage{position:relative;z-index:2;display:grid;grid-template-columns:1fr 430px;height:100%;padding:56px 64px;gap:40px}
+.mark{align-self:center;user-select:none}
+.word{display:flex;flex-wrap:wrap;font-family:'Poppins',sans-serif;font-weight:800;font-size:128px;line-height:.96;letter-spacing:-6px;cursor:default}
+.word span{display:inline-block;color:#26262e;transition:color 2.2s ease, transform .35s cubic-bezier(.2,.7,.3,1), text-shadow 2.2s ease}
+.word span.hot{color:#e8262c;transform:translateY(-10px) scale(1.05);text-shadow:0 12px 46px rgba(232,38,44,.5);transition:color .12s ease, transform .18s ease, text-shadow .12s ease}
+.word span.warm{color:#8a3a3a}
+.word .ap{color:#e8262c;text-shadow:0 0 34px rgba(232,38,44,.5)}
+.tag{margin-top:26px;max-width:460px}
+.tag h1{font-family:'Poppins',sans-serif;font-size:24px;font-weight:600;letter-spacing:-.3px}
+.tag p{margin-top:8px;font-size:13px;line-height:1.6;color:#8a8a94}
+.tag .heat{display:inline-block;margin-top:14px;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:#e8262c}
+.meta{margin-top:14px;font-size:10.5px;font-weight:600;letter-spacing:.16em;color:#6f6f7a}
+.panel{align-self:center;background:#1b1b21;border:1px solid #2a2a32;border-radius:20px;padding:32px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:44px;height:44px;border-radius:12px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:19px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:17px;font-weight:600}
+.brand small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600}
+.panel .sub{font-size:11px;color:#8a8a94;margin:4px 0 20px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#c7c7cf;margin-bottom:13px}
+.field input{height:45px;border:1px solid #2a2a32;border-radius:12px;padding:0 13px;background:#15151a;color:#fff;font-size:13px;outline:none}
+.btn{width:100%;height:45px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13.5px;font-weight:600}
+.foot{margin-top:15px;font-size:10.5px;color:#6f6f7a;text-align:center}
+.addr{position:absolute;bottom:40px;left:64px;z-index:2;font-size:11px;color:#6f6f7a}
+</style>
+</head>
+<body>
+<canvas id="embers"></canvas>
+<div class="glow" id="glow"></div>
+<div class="stage">
+  <div class="mark">
+    <div class="word" id="w">
+      <span>F</span><span>R</span><span>A</span><span>T</span><span>E</span><span>L</span><span>L</span><span>I</span><span class="ap">'</span><span>S</span>
+    </div>
+    <div class="tag">
+      <h1>La marca recuerda tu calor.</h1>
+      <p>Toca las letras: se encienden al instante y se enfrían despacio, como brasa viva. El apóstrofe nunca se apaga.</p>
+      <span class="heat">EL CALOR QUEDA EN LA MARCA</span>
+    </div>
+    <div class="meta">RESTAURANTE · EL TAMBO, HUANCAYO</div>
+  </div>
+  <div class="panel">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div><b>Fratelli's</b><small>RESTAURANTE · HUANCAYO</small></div>
+    </div>
+    <h2>Ingresa al sistema</h2>
+    <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+    <label class="field">Usuario o correo
+      <input type="text" value="maick o tu@fratellis.pe" readonly>
+    </label>
+    <label class="field">Contraseña
+      <input type="password" value="••••••••" readonly>
+    </label>
+    <button class="btn">Ingresar</button>
+    <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+  </div>
+</div>
+<div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+<script>
+const c = document.getElementById('embers'), x = c.getContext('2d');
+let W, H; function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+size(); addEventListener('resize', size);
+const R = 6.283, P = [], B = [];
+for (let i = 0; i < 70; i++) P.push({ x: Math.random()*1440, y: H + Math.random()*400, r: .8+Math.random()*2.2,
+  v: .25+Math.random()*.8, w: Math.random()*R, a: .25+Math.random()*.5 });
+const letters = [...document.querySelectorAll('#w span')];
+let mx = -1, my = -1;
+addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY;
+  document.getElementById('glow').style.left = mx + 'px';
+  document.getElementById('glow').style.top = my + 'px';
+  letters.forEach(s => {
+    const r = s.getBoundingClientRect(), d = Math.hypot(mx-(r.left+r.width/2), my-(r.top+r.height/2));
+    if (d < 170 && !s.classList.contains('hot')) {
+      s.classList.remove('warm'); s.classList.add('hot');
+      const rb = r; for (let k = 0; k < 7; k++) B.push({
+        x: rb.left + Math.random()*rb.width, y: rb.top + rb.height*.2 + Math.random()*rb.height*.6,
+        vx: (Math.random()-.5)*1.4, vy: -(1+Math.random()*1.6), r: 1+Math.random()*2, life: 1 });
+      setTimeout(() => { s.classList.remove('hot'); s.classList.add('warm');
+        setTimeout(() => s.classList.remove('warm'), 2300); }, 260);
+    }
+  });
+});
+(function t(){
+  x.clearRect(0,0,W,H);
+  for (const p of P) { p.y -= p.v; p.w += .02; p.x += Math.sin(p.w)*.3;
+    if (p.y < -20) { p.y = H+20; p.x = Math.random()*W; }
+    const g = x.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+    g.addColorStop(0,'rgba(232,38,44,'+p.a+')'); g.addColorStop(1,'rgba(232,38,44,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(p.x,p.y,p.r*4,0,R); x.fill(); }
+  for (let i = B.length-1; i >= 0; i--) { const b = B[i];
+    b.x += b.vx; b.y += b.vy; b.vy += .015; b.life -= .02;
+    if (b.life <= 0) { B.splice(i,1); continue; }
+    const g = x.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r*5);
+    g.addColorStop(0,'rgba(255,110,60,'+(b.life*.9)+')'); g.addColorStop(1,'rgba(232,38,44,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(b.x,b.y,b.r*5,0,R); x.fill(); }
+  requestAnimationFrame(t);
+})();
+</script>
+</body>
+</html>

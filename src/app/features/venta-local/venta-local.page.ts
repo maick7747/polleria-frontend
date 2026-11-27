@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AuthService } from '../../core/auth/auth.service';
 import { CuadreService } from '../../core/data/cuadre.service';
 import { CuentasService } from '../../core/data/cuentas.service';
 import { MesasService } from '../../core/data/mesas.service';
@@ -76,6 +77,7 @@ export class VentaLocalPage {
   private readonly notificaciones = inject(NotificacionesService);
   private readonly realtime = inject(RealtimeService);
   private readonly router = inject(Router);
+  private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
 
   private toastTimer: number | null = null;
@@ -84,6 +86,7 @@ export class VentaLocalPage {
   private readonly ahora = signal(Date.now());
 
   readonly fecha = computed(() => `Fratelli's · ${fechaLarga()} · ${turnoActual()}`);
+  readonly puedeDashboard = computed(() => this.auth.hasAnyRole(['Dueño/Admin', 'Admin']));
   readonly filtro = signal<FiltroMesas>('todas');
   readonly seleccionadaId = signal<number | null>(null);
   readonly avisoLento = signal(false);

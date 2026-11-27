@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pizarra de comandas</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#15151a;color:#fff}
+.brand{position:absolute;top:52px;left:72px;display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.board{position:absolute;left:72px;top:150px;width:620px;background:#101014;border:1px solid #2a2a32;border-radius:16px;
+  padding:30px 30px 24px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.board-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.board-head span{font-size:10px;font-weight:600;letter-spacing:.2em;color:#6f6f7a}
+.lamp{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:600;color:#c7c7cf}
+.lamp i{width:8px;height:8px;border-radius:50%;display:block;background:#0e9f6e}
+.lamp.warm i{background:#f0b429;animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:1}50%{opacity:.35}}
+.frow{display:flex;gap:7px;margin-bottom:7px}
+.cell{width:44px;height:54px;background:#1d1d24;border:1px solid #2a2a32;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;perspective:300px;
+  font-family:'Poppins',sans-serif;font-size:26px;font-weight:700;color:#fff;position:relative;overflow:hidden}
+.cell::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
+.cell em{font-style:normal;display:block;animation:flip 7s cubic-bezier(.4,0,.2,1) infinite;transform-origin:center bottom}
+.cell em u{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0}
+.cell em b{font-weight:700;opacity:1}
+.cell:nth-child(odd) em{animation-delay:.35s}
+@keyframes flip{0%,6%{transform:rotateX(0)}4%{transform:rotateX(0)}8%{transform:rotateX(-84deg)}12%,88%{transform:rotateX(0)}96%,100%{transform:rotateX(0)}}
+.cell em b:nth-of-type(1),.cell em u:nth-of-type(2){animation:carA 7s steps(1) infinite}
+.cell em u:nth-of-type(1),.cell em b:nth-of-type(2){animation:carB 7s steps(1) infinite}
+@keyframes carA{0%,10%{opacity:1}10%,55%{opacity:0}55%,88%{opacity:1}88%,100%{opacity:1}}
+@keyframes carB{0%,10%{opacity:0}10%,55%{opacity:1}55%,88%{opacity:0}88%,100%{opacity:0}}
+.board-foot{margin-top:14px;font-size:10px;color:#6f6f7a;letter-spacing:.14em}
+.right{position:absolute;right:130px;top:50%;transform:translateY(-50%);width:420px;display:flex;flex-direction:column;gap:26px}
+.copy h1{font-family:'Poppins',sans-serif;font-size:38px;font-weight:600;line-height:1.12;letter-spacing:-1px}
+.copy h1 em{font-style:normal;color:#e8262c}
+.panel{width:100%;background:#fff;border-radius:18px;padding:30px;color:#15151a;box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600}
+.panel .sub{font-size:11px;color:#a3a3ad;margin:4px 0 18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#7c7c88;margin-bottom:12px}
+.field input{height:44px;border:1px solid #e7e7ec;border-radius:12px;padding:0 12px;background:#fbfbfd;font-size:13px;outline:none}
+.btn{width:100%;height:44px;border:0;border-radius:999px;background:#15151a;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600}
+.foot{margin-top:14px;font-size:10.5px;color:#a3a3ad;text-align:center}
+.addr{font-size:11px;color:#6f6f7a}
+</style>
+</head>
+<body>
+<div class="brand">
+  <div class="logo">F</div>
+  <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+</div>
+<div class="board">
+  <div class="board-head">
+    <span>PIZARRA DEL TURNO</span>
+    <div class="lamp warm"><i></i>KDS EN MARCHA</div>
+  </div>
+  <div class="frow">
+    <div class="cell"><em><b>T</b><b>U</b><u>R</u></em></div>
+    <div class="cell"><em><b>U</b><b>R</b><u>N</u></em></div>
+    <div class="cell"><em><b>R</b><b>N</b><u>O</u></em></div>
+    <div class="cell"><em><b>N</b><b>O</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>O</b><b>&nbsp;</b><u>N</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>N</b><u>O</u></em></div>
+    <div class="cell"><em><b>N</b><b>O</b><u>C</u></em></div>
+    <div class="cell"><em><b>O</b><b>C</b><u>H</u></em></div>
+    <div class="cell"><em><b>C</b><b>H</b><u>E</u></em></div>
+    <div class="cell"><em><b>H</b><b>E</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>E</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>&nbsp;</b><u>·</u></em></div>
+  </div>
+  <div class="frow">
+    <div class="cell"><em><b>I</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>&nbsp;</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>&nbsp;</b><b>I</b><u>&nbsp;</u></em></div>
+    <div class="cell"><em><b>I</b><b>N</b><u>G</u></em></div>
+    <div class="cell"><em><b>N</b><b>G</b><u>R</u></em></div>
+    <div class="cell"><em><b>G</b><b>R</b><u>E</u></em></div>
+    <div class="cell"><em><b>R</b><b>E</b><u>S</u></em></div>
+    <div class="cell"><em><b>E</b><b>S</b><u>A</u></em></div>
+    <div class="cell"><em><b>S</b><b>A</b><u>R</u></em></div>
+  </div>
+  <div class="board-foot">COMANDAS EN MARCHA · LA COCINA YA ESTÁ LISTA PARA TI</div>
+</div>
+<div class="right">
+  <div class="copy">
+    <h1>El turno entra<br><em>letra por letra</em>.</h1>
+  </div>
+  <div class="panel">
+    <h2>Ingresa al sistema</h2>
+    <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+    <label class="field">Usuario o correo
+      <input type="text" value="maick o tu@fratellis.pe" readonly>
+    </label>
+    <label class="field">Contraseña
+      <input type="password" value="••••••••" readonly>
+    </label>
+    <button class="btn">Ingresar</button>
+    <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+  </div>
+  <div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+</div>
+</body>
+</html>

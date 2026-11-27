@@ -55,7 +55,9 @@ export class LoginPage implements OnDestroy {
   private readonly inicial = environment.production ? undefined : this.accesos[0];
 
   readonly form = this.fb.nonNullable.group({
-    email: [this.inicial?.email ?? '', [Validators.required, Validators.email]],
+    // El backend acepta correo o alias (`maick`). Antes el validador `email`
+    // y el `type=email` bloqueaban el alias sin mostrar error (A5-H10).
+    email: [this.inicial?.email ?? '', [Validators.required]],
     password: [this.inicial?.password ?? '', [Validators.required]],
   });
 

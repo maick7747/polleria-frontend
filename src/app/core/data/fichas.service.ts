@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import type { Plato } from '../models';
+import type { CategoriaPlatillo, Plato } from '../models';
 import { ApiClient } from '../api/api.client';
 import { USE_API } from '../api/api.config';
 import { mensajeError } from '../api/api.helpers';
@@ -136,6 +136,77 @@ export class FichasService {
       if (!silencioso) {
         this.cargando.set(false);
       }
+    }
+  }
+
+  async crearPlatillo(datos: {
+    nombre: string;
+    descripcion?: string;
+    categoria: CategoriaPlatillo;
+    precioVenta: number;
+    estacion: string;
+    curso: string;
+    tiempoPrepMin: number | null;
+  }): Promise<Plato | null> {
+    this.error.set(null);
+    this.guardando.set(true);
+    try {
+      if (!USE_API) {
+        const nuevo: Plato = {
+          id: ++this.secuencia,
+          nombre: datos.nombre,
+          descripcion: datos.descripcion ?? '',
+          categoria: datos.categoria,
+          precioVenta: datos.precioVenta,
+          activo: true,
+          ingredientes: [],
+        };
+        this.platos.update((lista) => [nuevo, ...lista]);
+        return nuevo;
+      }
+
+      const categoriaId = await this.categoriaId(datos.categoria);
+      const dto = await firstValueFrom(
+        this.api.post<PlatoDto>('/platillos', {
+          categoria_id: categoriaId,
+          nombre: datos.nombre,
+          descripcion: datos.descripcion ?? '',
+          precio_venta: datos.precioVenta,
+          estacion: datos.estacion,
+          curso: datos.curso,
+          tiempo_prep_min: datos.tiempoPrepMin,
+        }),
+      );
+      await this.cargar(true);
+      return this.porId(dto.id) ?? toPlato(dto);
+    } catch (error) {
+      this.error.set(mensajeError(error));
+      return null;
+    } finally {
+      this.guardando.set(false);
+    }
+  }
+
+  async cambiarActivo(id: number, activo: boolean): Promise<boolean> {
+    this.error.set(null);
+    this.guardando.set(true);
+    try {
+      if (!USE_API) {
+        this.platos.update((lista) =>
+          lista.map((plato) => (plato.id === id ? { ...plato, activo } : plato)),
+        );
+        return true;
+      }
+      await firstValueFrom(
+        this.api.patch<PlatoDto>(`/platillos/${id}/activo`, { activo }),
+      );
+      await this.cargar(true);
+      return true;
+    } catch (error) {
+      this.error.set(mensajeError(error));
+      return false;
+    } finally {
+      this.guardando.set(false);
     }
   }
 

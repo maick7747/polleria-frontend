@@ -20,10 +20,12 @@
       <app-icon name="package" [size]="14" />
       Para llevar
     </a>
-    <a class="ghost-link" routerLink="/dashboard">
-      <app-icon name="arrow-left" [size]="14" />
-      Volver al pulso
-    </a>
+    @if (puedeDashboard()) {
+      <a class="ghost-link" routerLink="/dashboard">
+        <app-icon name="arrow-left" [size]="14" />
+        Volver al pulso
+      </a>
+    }
   </div>
 
   <app-modo-venta activo="mesas" />

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cuenta que corre</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#15151a;color:#fff}
+.stage{display:grid;grid-template-columns:620px 1fr;height:100%;padding:64px 72px}
+.left{position:relative;display:flex;align-items:center;justify-content:center}
+.slot{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:300px;height:18px;background:#0a0a0d;
+  border:1px solid #2a2a32;border-radius:9px;box-shadow:inset 0 4px 10px rgba(0,0,0,.8);z-index:2}
+.slot small{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:8px;font-weight:700;
+  letter-spacing:.3em;color:#6f6f7a}
+.receipt{width:480px;background:#fbfbf9;color:#15151a;border-radius:10px 10px 14px 14px;padding:58px 34px 30px;
+  transform:rotate(-2.2deg);box-shadow:0 34px 80px rgba(0,0,0,.55);position:relative;margin-top:36px}
+.receipt::before{content:'';position:absolute;left:0;right:0;top:-2px;height:10px;
+  background:linear-gradient(90deg,#fbfbf9 6px,transparent 6px);background-size:16px 10px;opacity:.9}
+.rhead{text-align:center;font-family:'Poppins',sans-serif;font-weight:700;font-size:17px;letter-spacing:.06em}
+.rsub{text-align:center;font-size:9.5px;letter-spacing:.18em;color:#7c7c88;margin-top:4px}
+.rrows{margin-top:20px;border-top:1px dashed #c9c7c4;padding-top:14px;display:flex;flex-direction:column;gap:9px}
+.row{display:flex;justify-content:space-between;font-size:12.5px;color:#3a3a44;opacity:0;
+  animation:fila 16s cubic-bezier(.2,.7,.3,1) infinite}
+.row b{font-weight:600;color:#15151a}
+.row:nth-child(1){animation-delay:.2s}.row:nth-child(2){animation-delay:.9s}.row:nth-child(3){animation-delay:1.6s}
+.row:nth-child(4){animation-delay:2.3s}.row:nth-child(5){animation-delay:3s}.row:nth-child(6){animation-delay:3.7s}
+.row:nth-child(7){animation-delay:4.4s}.row:nth-child(8){animation-delay:5.1s}.row:nth-child(9){animation-delay:5.8s}
+@keyframes fila{0%{opacity:0;transform:translateY(10px)}4%,72%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-6px)}}
+.rtotal{margin-top:16px;border-top:2px solid #15151a;padding-top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.rtotal span{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#7c7c88}
+.rtotal b{font-family:'Poppins',sans-serif;font-size:30px;font-weight:700;letter-spacing:-.5px;position:relative}
+.rtotal b i{font-style:normal;position:absolute;right:0;top:0;opacity:0}
+.rtotal b i:nth-child(1){animation:ciclo 2.6s steps(1) infinite}
+.rtotal b i:nth-child(2){animation:ciclo 2.6s steps(1) 0.87s infinite}
+.rtotal b i:nth-child(3){animation:ciclo 2.6s steps(1) 1.73s infinite}
+@keyframes ciclo{0%,32%{opacity:1}33%,100%{opacity:0}}
+.seal{position:absolute;right:-34px;bottom:64px;width:104px;height:104px;border-radius:50%;background:#e8262c;color:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:0 16px 36px rgba(232,38,44,.35);transform:rotate(-8deg);
+  animation:sella 6s cubic-bezier(.19,1,.22,1) infinite, gira 22s linear infinite}
+.seal b{font-size:13px;letter-spacing:.06em}
+.seal small{font-size:8.5px;letter-spacing:.16em;opacity:.85}
+@keyframes sella{0%,12%{transform:rotate(-8deg) scale(1.5);opacity:0}20%,88%{transform:rotate(-8deg) scale(1);opacity:1}96%,100%{transform:rotate(-8deg) scale(1);opacity:1}}
+@keyframes gira{to{filter:hue-rotate(0deg)}}
+.right{display:flex;flex-direction:column;justify-content:center;gap:26px;padding-left:64px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:21px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:19px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#8a8a94;margin-top:2px}
+.copy h1{font-family:'Poppins',sans-serif;font-size:40px;font-weight:600;line-height:1.1;letter-spacing:-1.2px}
+.copy p{margin-top:12px;font-size:13px;line-height:1.6;color:#8a8a94;max-width:380px}
+.panel{width:380px;background:#fff;border-radius:18px;padding:30px;color:#15151a;box-shadow:0 28px 64px rgba(0,0,0,.5)}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600}
+.panel .sub{font-size:11px;color:#a3a3ad;margin:4px 0 18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#7c7c88;margin-bottom:12px}
+.field input{height:44px;border:1px solid #e7e7ec;border-radius:12px;padding:0 12px;background:#fbfbfd;font-size:13px;outline:none}
+.btn{width:100%;height:44px;border:0;border-radius:999px;background:#e8262c;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600}
+.foot{margin-top:14px;font-size:10.5px;color:#a3a3ad;text-align:center}
+.addr{font-size:11px;color:#6f6f7a}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="left">
+    <div class="slot"><small>FRATELLI'S · POS 80MM</small></div>
+    <div class="receipt">
+      <div class="rhead">FRATELLI'S RESTAURANTE</div>
+      <div class="rsub">CUADRE DEL TURNO · AV. FERROCARRIL N° 973</div>
+      <div class="rrows">
+        <div class="row"><span>Mesa 04 · Pollo a la brasa</span><b>S/ 38.00</b></div>
+        <div class="row"><span>Mesa 04 · Papas fritas</span><b>S/ 12.00</b></div>
+        <div class="row"><span>Mesa 07 · Chicha morada 1L</span><b>S/ 10.00</b></div>
+        <div class="row"><span>Mostrador · 1/4 pollo</span><b>S/ 16.00</b></div>
+        <div class="row"><span>Delivery Rappi · 2 pedidos</span><b>S/ 54.00</b></div>
+        <div class="row"><span>Delivery propio · WhatsApp</span><b>S/ 45.00</b></div>
+        <div class="row"><span>Gastos · Gas 10kg</span><b>-S/ 68.00</b></div>
+        <div class="row"><span>Merma registrada</span><b>-S/ 4.50</b></div>
+        <div class="row"><span>Efectivo + digitales</span><b>S/ 210.00</b></div>
+      </div>
+      <div class="rtotal"><span>DIFERENCIA</span><b>S/ 0.<i>00</i><i>01</i><i>00</i></b></div>
+      <div class="seal"><b>CUADRA</b><small>DIF · S/ 0.00</small></div>
+    </div>
+  </div>
+  <div class="right">
+    <div class="brand">
+      <div class="logo">F</div>
+      <div><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div>
+    </div>
+    <div class="copy">
+      <h1>La cuenta siempre cuadra.</h1>
+      <p>El turno vive en esta boleta: ventas, gastos, merma y caja, cuadradas una sola vez al cerrar.</p>
+    </div>
+    <div class="panel">
+      <h2>Ingresa al sistema</h2>
+      <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+      <label class="field">Usuario o correo
+        <input type="text" value="maick o tu@fratellis.pe" readonly>
+      </label>
+      <label class="field">Contraseña
+        <input type="password" value="••••••••" readonly>
+      </label>
+      <button class="btn">Ingresar</button>
+      <div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+    </div>
+    <div class="addr">Av. Ferrocarril N° 973 · El Tambo, Huancayo</div>
+  </div>
+</div>
+</body>
+</html>

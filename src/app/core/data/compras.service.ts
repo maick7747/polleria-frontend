@@ -374,7 +374,9 @@ export class ComprasService {
       : 0,
   );
 
-  readonly total = computed<number>(() => round2(this.subtotal() + this.igv()));
+  // El backend guarda la orden con el total de los precios del proveedor; no
+  // suma IGV aparte. El preview debe mostrar exactamente ese total (A2-H02).
+  readonly total = computed<number>(() => this.subtotal());
 
   readonly ordenActiva = computed<OrdenCompra | null>(
     () => this.ordenes().find((orden) => orden.estado === 'borrador') ?? this.ordenes()[0] ?? null,

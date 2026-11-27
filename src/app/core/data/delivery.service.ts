@@ -239,9 +239,29 @@ export class DeliveryService {
   readonly pendientesLiquidarCargando = signal<boolean>(false);
   readonly pendientesLiquidarError = signal<string | null>(null);
 
+  readonly repartidoresApi = signal<{ id: number; nombre: string }[]>([]);
+
   readonly repartidores = computed(() =>
-    MOCK_USUARIOS.filter((usuario) => usuario.roles.includes('Repartidor')),
+    USE_API
+      ? this.repartidoresApi()
+      : MOCK_USUARIOS.filter((usuario) => usuario.roles.includes('Repartidor')),
   );
+
+  async cargarRepartidores(): Promise<boolean> {
+    if (!USE_API) {
+      return true;
+    }
+    try {
+      const lista = await firstValueFrom(
+        this.api.get<{ id: number; nombre: string }[]>('/delivery-propio/repartidores'),
+      );
+      this.repartidoresApi.set(Array.isArray(lista) ? lista : []);
+      return true;
+    } catch (error) {
+      this.propiosError.set(mensajeError(error));
+      return false;
+    }
+  }
 
   readonly repartidoresConocidos = computed<{ id: number; nombre: string }[]>(() => {
     const mapa = new Map<number, string>();

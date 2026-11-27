@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Mesa puesta</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:#f4f4f6;color:#15151a;position:relative}
+.head{position:absolute;top:44px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:#e8262c;color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:'Poppins',sans-serif;font-size:18px;font-weight:700}
+.brand b{font-family:'Poppins',sans-serif;font-size:17px;font-weight:600}
+.brand small{display:block;font-size:10px;font-weight:600;letter-spacing:.14em;color:#a3a3ad;margin-top:2px}
+.meta{font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#a3a3ad}
+.table{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:960px;height:560px}
+.mat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:560px;height:520px;background:#15151a;
+  border-radius:30px;box-shadow:0 30px 70px rgba(21,21,26,.18);padding:56px;display:flex;align-items:center;justify-content:center}
+.napkin{position:absolute;top:-16px;right:96px;width:64px;height:92px;background:#e8262c;border-radius:8px 8px 14px 14px;
+  box-shadow:0 14px 30px rgba(232,38,44,.30)}
+.napkin::after{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.35)}
+.fork{position:absolute;left:64px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px}
+.fork i{display:flex;gap:4px}
+.fork i b{width:4px;height:30px;border-radius:2px;background:#b9b9c2;display:block}
+.fork u{width:7px;height:118px;border-radius:4px;background:#15151a;display:block}
+.knife{position:absolute;right:64px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px}
+.knife i{width:13px;height:64px;border-radius:7px 7px 4px 4px;background:#b9b9c2;display:block}
+.knife u{width:8px;height:84px;border-radius:4px;background:#15151a;display:block}
+.panel{width:352px;background:#fff;border-radius:18px;padding:30px;box-shadow:0 18px 44px rgba(21,21,26,.22)}
+.panel h2{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;letter-spacing:-.4px}
+.panel .sub{font-size:11px;color:#a3a3ad;margin:4px 0 18px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:11.5px;font-weight:600;color:#7c7c88;margin-bottom:12px}
+.field input{height:44px;border:1px solid #e7e7ec;border-radius:12px;padding:0 12px;background:#fbfbfd;font-size:13px;outline:none}
+.btn{width:100%;height:44px;border:0;border-radius:999px;background:#15151a;color:#fff;
+  font-family:'Poppins',sans-serif;font-size:13px;font-weight:600;margin-top:6px}
+.foot-in{margin-top:14px;font-size:10.5px;color:#a3a3ad;text-align:center}
+.caption{position:absolute;left:0;right:0;bottom:-96px;text-align:center}
+.caption h3{font-family:'Poppins',sans-serif;font-size:27px;font-weight:600;letter-spacing:-.6px}
+.caption p{font-size:13px;color:#7c7c88;margin-top:6px}
+.foot{position:absolute;bottom:40px;left:0;right:0;text-align:center;font-size:11px;color:#a3a3ad}
+</style>
+</head>
+<body>
+<div class="head">
+  <div class="brand">
+    <div class="logo">F</div>
+    <div><b>Fratelli's</b><small>RESTAURANTE · HUANCAYO</small></div>
+  </div>
+  <div class="meta">VIERNES 27 · TURNO NOCHE · 11:00–22:00</div>
+</div>
+<div class="table">
+  <div class="napkin"></div>
+  <div class="fork"><i><b></b><b></b><b></b></i><u></u></div>
+  <div class="knife"><i></i><u></u></div>
+  <div class="mat">
+    <div class="panel">
+      <h2>Ingresa al sistema</h2>
+      <div class="sub">Gestión integral · Fratelli's Restaurante</div>
+      <label class="field">Usuario o correo
+        <input type="text" value="maick o tu@fratellis.pe" readonly>
+      </label>
+      <label class="field">Contraseña
+        <input type="password" value="••••••••" readonly>
+      </label>
+      <button class="btn">Ingresar</button>
+      <div class="foot-in">La mesa está puesta · Abre el turno</div>
+    </div>
+  </div>
+  <div class="caption">
+    <h3>La mesa está puesta.</h3>
+    <p>Ingresa para abrir el turno · Av. Ferrocarril N° 973, El Tambo</p>
+  </div>
+</div>
+<div class="foot">Solo personal autorizado · RBAC multi-rol</div>
+</body>
+</html>

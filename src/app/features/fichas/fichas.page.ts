@@ -86,6 +86,14 @@ export class FichasPage {
   readonly formNombre = signal<string>('');
   readonly formPrecio = signal<number>(0);
   readonly formImagenUrl = signal<string | null>(null);
+  readonly creando = signal<boolean>(false);
+  readonly nuevoNombre = signal<string>('');
+  readonly nuevoPrecio = signal<number>(0);
+  readonly nuevaCategoria = signal<CategoriaPlatillo>('Pollos');
+  readonly nuevaEstacion = signal<string>('parrilla');
+  readonly nuevoCurso = signal<string>('fondo');
+  readonly nuevoTiempo = signal<number>(10);
+  readonly nuevaDescripcion = signal<string>('');
   readonly toast = signal<string>('');
   readonly pagina = signal<number>(1);
   readonly limite = signal<number>(20);
@@ -129,6 +137,10 @@ export class FichasPage {
 
   readonly seleccionado = computed<FilaFicha | null>(
     () => this.filas().find((fila) => fila.id === this.platoId()) ?? null,
+  );
+
+  readonly activoSeleccionado = computed<boolean>(
+    () => this.fichas.porId(this.platoId())?.activo ?? false,
   );
 
   readonly ingredientes = computed<IngredienteVista[]>(() => {
@@ -365,6 +377,86 @@ export class FichasPage {
     if (visibles.length > 0 && !visibles.some((fila) => fila.id === this.platoId())) {
       this.platoId.set(visibles[0].id);
       this.editando.set(false);
+    }
+  }
+
+  nuevoPlatillo(): void {
+    const primera = this.categorias().find((item) => item.nombre !== 'Todas')?.nombre;
+    this.nuevaCategoria.set((primera ?? 'Pollos') as CategoriaPlatillo);
+    this.nuevoNombre.set('');
+    this.nuevoPrecio.set(0);
+    this.nuevaDescripcion.set('');
+    this.nuevaEstacion.set('parrilla');
+    this.nuevoCurso.set('fondo');
+    this.nuevoTiempo.set(10);
+    this.creando.set(true);
+  }
+
+  cancelarNuevo(): void {
+    this.creando.set(false);
+  }
+
+  onNuevoNombre(event: Event): void {
+    this.nuevoNombre.set((event.target as HTMLInputElement).value);
+  }
+
+  onNuevoPrecio(event: Event): void {
+    const valor = Number((event.target as HTMLInputElement).value);
+    this.nuevoPrecio.set(Number.isFinite(valor) && valor >= 0 ? round2(valor) : 0);
+  }
+
+  onNuevaCategoria(event: Event): void {
+    this.nuevaCategoria.set((event.target as HTMLSelectElement).value as CategoriaPlatillo);
+  }
+
+  onNuevaEstacion(event: Event): void {
+    this.nuevaEstacion.set((event.target as HTMLSelectElement).value);
+  }
+
+  onNuevoCurso(event: Event): void {
+    this.nuevoCurso.set((event.target as HTMLSelectElement).value);
+  }
+
+  onNuevoTiempo(event: Event): void {
+    const valor = Number((event.target as HTMLInputElement).value);
+    this.nuevoTiempo.set(Number.isFinite(valor) && valor >= 0 ? Math.round(valor) : 0);
+  }
+
+  onNuevaDescripcion(event: Event): void {
+    this.nuevaDescripcion.set((event.target as HTMLInputElement).value);
+  }
+
+  async guardarNuevo(): Promise<void> {
+    const nombre = this.nuevoNombre().trim();
+    if (!nombre || this.nuevoPrecio() <= 0 || this.guardando()) {
+      this.mostrarToast('Ingresa un nombre y un precio mayor a 0');
+      return;
+    }
+    const creado = await this.fichas.crearPlatillo({
+      nombre,
+      descripcion: this.nuevaDescripcion().trim(),
+      categoria: this.nuevaCategoria(),
+      precioVenta: round2(this.nuevoPrecio()),
+      estacion: this.nuevaEstacion(),
+      curso: this.nuevoCurso(),
+      tiempoPrepMin: this.nuevoTiempo(),
+    });
+    if (!creado) {
+      return;
+    }
+    this.creando.set(false);
+    this.platoId.set(creado.id);
+    this.mostrarToast(`Platillo "${nombre}" creado`);
+  }
+
+  async alternarActivo(): Promise<void> {
+    const plato = this.fichas.porId(this.platoId());
+    if (!plato || this.guardando()) {
+      return;
+    }
+    const ok = await this.fichas.cambiarActivo(plato.id, !plato.activo);
+    if (ok) {
+      this.mostrarToast(plato.activo ? 'Platillo desactivado' : 'Platillo activado');
     }
   }
 
