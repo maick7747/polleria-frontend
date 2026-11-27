@@ -59,6 +59,7 @@
   flex-direction: column;
   justify-content: center;
   user-select: none;
+  container-type: inline-size;
 }
 
 .marca {
@@ -102,12 +103,14 @@
 /* Nombre: caída con rebote + giro ocasional (motion aprobado) */
 .nombre {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(64px, 9vw, 138px);
+  /* escala con su columna: nunca se parte en líneas */
+  font-size: min(138px, 15.5cqw);
   line-height: 0.95;
-  letter-spacing: -6px;
+  letter-spacing: -0.043em;
 }
 
 .nombre__letra {
@@ -441,7 +444,7 @@
 
   .lado-marca { justify-content: flex-start; }
   .marca { margin-bottom: 20px; }
-  .nombre { font-size: clamp(44px, 12vw, 88px); letter-spacing: -3px; }
+  .nombre { font-size: 16cqw; }
   .claim { margin-top: 16px; font-size: 18px; }
   .direccion { margin-top: 14px; }
   .lado-form { margin-top: 18px; }
