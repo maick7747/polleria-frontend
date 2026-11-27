@@ -1,82 +1,95 @@
+<div class="fondo">
+  <img src="/fuego.jpg" alt="" aria-hidden="true">
+</div>
+
 <div class="login">
-  <aside class="brand-side">
-    <div class="brand">
-      <span class="brand__logo">F</span>
-      <span class="brand__name">Fratelli's</span>
+  <aside class="lado-marca">
+    <div class="marca">
+      <span class="marca__logo">F</span>
+      <div class="marca__txt">
+        <b>Fratelli's</b>
+        <small>RESTAURANTE · EL TAMBO, HUANCAYO</small>
+      </div>
     </div>
 
-    <div class="brand-copy">
-      <h1>El pulso del turno,<br />en una sola pantalla.</h1>
-      <p>
-        Ventas, cocina, delivery, inventario y caja en un mismo lugar. Sin pago
-        inmediato: la cuenta se cierra al final, una sola vez.
-      </p>
-      <ul class="brand-list">
-        <li>Cuenta por mesa con 1..N rondas</li>
-        <li>KDS con SLA de 30 minutos</li>
-        <li>Caja, merma y reportes en tiempo real</li>
-      </ul>
+    <div class="nombre" aria-label="FRATELLI'S">
+      @for (letra of letras; track $index) {
+        <span
+          class="nombre__letra"
+          [class.nombre__ap]="letra === apostrofe"
+          [style.--i]="$index">{{ letra }}</span>
+      }
     </div>
 
-    <p class="brand-foot">Av. Ferrocarril N° 973 · El Tambo, Huancayo</p>
+    <p class="claim">El pulso del turno,<br />en una sola pantalla.</p>
+    <p class="direccion">Av. Ferrocarril N° 973 · El Tambo, Huancayo</p>
   </aside>
 
-  <main class="form-side">
-    <form class="card" [formGroup]="form" (ngSubmit)="ingresar()">
-      <div class="card-head">
-        <span class="card-logo">F</span>
-        <div>
-          <h2>Ingresa al sistema</h2>
-          <p>Gestión integral · Fratelli's Restaurante</p>
+  <main class="lado-form">
+    <div class="rueda">
+      <div class="rueda__barra" aria-hidden="true"></div>
+      <form class="comanda" [formGroup]="form" (ngSubmit)="ingresar()">
+        <div class="comanda__cab">
+          <b>FRATELLI'S</b>
+          <span>COMANDA · N° 000231</span>
+        </div>
+
+        <h2>Ingresa al sistema</h2>
+        <p class="comanda__sub">Gestión integral · Turno vigente</p>
+
+        <label class="campo">
+          USUARIO O CORREO
+          <input
+            type="text"
+            formControlName="email"
+            autocomplete="username"
+            placeholder="maick o tu@fratellis.pe"
+          />
+        </label>
+
+        <label class="campo">
+          CONTRASEÑA
+          <input
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+          />
+        </label>
+
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+
+        @if (cargando() && lento()) {
+          <p class="aviso" role="status">
+            El servidor está despertando… puede tardar hasta un minuto.
+          </p>
+        }
+
+        <button class="btn" type="submit" [disabled]="cargando()">
+          {{ cargando() ? 'INGRESANDO…' : 'INGRESAR' }}
+        </button>
+
+        <div class="comanda__sep" aria-hidden="true"></div>
+        <p class="comanda__pie">SOLO PERSONAL AUTORIZADO · RBAC MULTI-ROL</p>
+
+        <div class="sello" aria-hidden="true">
+          <b>TURNO</b>
+          <small>ACTIVO</small>
+        </div>
+      </form>
+    </div>
+
+    @if (!usaApi) {
+      <div class="demo">
+        <span>Accesos de prueba</span>
+        <div class="demo__lista">
+          @for (acceso of accesos; track acceso.rol) {
+            <button type="button" (click)="usarAcceso(acceso)">{{ acceso.rol }}</button>
+          }
         </div>
       </div>
-
-      <label class="field">
-        Usuario o correo
-        <input
-          type="text"
-          formControlName="email"
-          autocomplete="username"
-          placeholder="maick o tu@fratellis.pe"
-        />
-      </label>
-
-      <label class="field">
-        Contraseña
-        <input
-          type="password"
-          formControlName="password"
-          autocomplete="current-password"
-          placeholder="••••••••"
-        />
-      </label>
-
-      @if (error()) {
-        <p class="error" role="alert">{{ error() }}</p>
-      }
-
-      @if (cargando() && lento()) {
-        <p class="hint" role="status">
-          El servidor está despertando… puede tardar hasta un minuto.
-        </p>
-      }
-
-      <button class="login-btn" type="submit" [disabled]="cargando()">
-        {{ cargando() ? 'Ingresando…' : 'Ingresar' }}
-      </button>
-
-      @if (!usaApi) {
-        <div class="demo">
-          <span>Accesos de prueba</span>
-          <div class="demo__list">
-            @for (acceso of accesos; track acceso.rol) {
-              <button type="button" (click)="usarAcceso(acceso)">{{ acceso.rol }}</button>
-            }
-          </div>
-        </div>
-      }
-    </form>
-
-    <p class="foot">Solo personal autorizado · RBAC multi-rol</p>
+    }
   </main>
 </div>

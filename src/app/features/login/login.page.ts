@@ -50,6 +50,10 @@ export class LoginPage implements OnDestroy {
   readonly usaApi = USE_API;
   readonly accesos: readonly AccesoDemo[] = USE_API ? ACCESOS_API : ACCESOS_MOCK;
 
+  // Solo presentación: el nombre cae letra a letra en el nuevo login.
+  readonly letras = [..."FRATELLI'S"];
+  readonly apostrofe = "'";
+
   // En producción no se pre-rellenan credenciales: eran las de los usuarios
   // demo y el repo es público. En dev/demo se mantiene el autocompletado.
   private readonly inicial = environment.production ? undefined : this.accesos[0];
