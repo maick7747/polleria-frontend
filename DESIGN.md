@@ -146,8 +146,9 @@ Paleta de dos voces: tinta y papel sobre fondo gris-perla, con un rojo de marca 
 - **Papel** (`--c-white`, #FFFFFF): la comanda, el sello translúcido (rgba 255 255 255 / 0.72), texto sobre tinta.
 - **Fondo perla** (`--c-bg`, #F4F4F6): color del escenario bajo el lavado; también rellena los dientes de la perforación del ticket.
 - **Borde** (`--c-border`, #E7E7EC): contorno 1 px de la comanda y de los chips demo.
-- **Gris medio** (`--c-text-2`, #7C7C88): meta de marca, etiquetas de campos, texto de chips demo, dirección.
-- **Gris claro** (`--c-text-3`, #A3A3AD): placeholders, sub-línea del ticket, pie "SOLO PERSONAL AUTORIZADO".
+- **Gris medio** (`--c-text-2`, #7C7C88): token global del sistema; **en el login se overridea localmente** por contraste (ver overrides abajo).
+- **Gris claro** (`--c-text-3`, #A3A3AD): token global; **ya no se usa en el ticket**.
+- **Overrides locales de contraste (≥4.5:1 sobre blanco, commit `87b5e01`):** etiquetas de campos y meta de marca `#4D4D58` (~8.3:1); sub-línea del ticket, pie "SOLO PERSONAL AUTORIZADO" y etiqueta demo `#565660` (~7.3:1); placeholders `#5A5A66` (~6.8:1); dirección sobre el lavado `#3D3D48` Inter 500 (~9.8:1).
 
 ### Semánticos (en esta pantalla)
 - **Rojo de peligro** (`--c-danger-soft` #FDEBEA + `--c-danger` #C41E23): banner de error (`role="alert"`, radius 8 px).
@@ -237,7 +238,7 @@ El resto es redondeado contenido: tile de marca 14px, botón 10px, banners de er
 
 ### Campos (inputs)
 - **Estilo:** sin borde de caja; altura 38px, texto Inter 500 13px, borde inferior 2px punteado #C9C7C4, placeholder gris claro 400.
-- **Focus:** borde inferior se vuelve **sólido** `--c-brand` (la tinta del ticket se marca); `:focus-visible` añade anillo de accesibilidad `outline: 3px solid rgba(232,38,44,0.35)` con offset 2px.
+- **Focus:** borde inferior se vuelve **sólido** `--c-brand` (la tinta del ticket se marca); `:focus-visible` añade anillo de accesibilidad **2px sólido** `--c-ink` (inputs) / `--c-brand-text` #C41E23 (botón), offset 2px — ≥3:1 (commit `87b5e01`).
 
 ### Botón INGRESAR
 - **Forma:** 44px de alto, radio 10px, fondo tinta `--c-ink`, texto blanco Poppins 700 13px +0.06em, ancho completo.
@@ -255,7 +256,7 @@ El resto es redondeado contenido: tile de marca 14px, botón 10px, banners de er
 - **Error:** banner `role="alert"` con fondo `--c-danger-soft`, texto `--c-danger` Inter 600 11px, radius 8px, padding 8px 10px.
 - **Aviso de servidor lento:** a los 5 s de carga (AVISO_LENTO_MS=5000) aparece `role="status"` con fondo `--c-warning-soft`, texto `--c-warning` 11px, radius 8px: "El servidor está despertando… puede tardar hasta un minuto."
 - **Disabled:** el botón queda bloqueado durante la carga (`[disabled]="cargando()"`).
-- **Focus:** anillo rojo de accesibilidad en inputs y botón (3px rgba(232,38,44,0.35), offset 2px).
+- **Focus:** anillo de accesibilidad **2px sólido** en inputs y botón: tinta (`--c-ink`) en campos, `--c-brand-text` #C41E23 en el botón, offset 2px (commit `87b5e01`).
 
 ### Motion del mundo (keyframes exactos)
 Nombres y timing tal como están en `login.page.css`:
@@ -297,5 +298,5 @@ Transiciones de estado usan los tokens globales `--dur` (160ms) y `--ease` (`cub
 - **Autoría:** Janne Karaste — fotografía propia del 20 de junio de 2003, hoguera de sanjuan en Mäntsälä, Finlandia (Canon PowerShot G3).
 - **Licencia (según la página del archivo, revisada 2026-11-27):** doble licencia **GFDL 1.2 o posterior** y **Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0)**.
 - **Modificaciones aplicadas en este proyecto:** recorte, ajuste de saturación/brillo en CSS (`saturate(1.25) brightness(1.04)`) y lavado de luz superpuesto (degradado 112°). Bajo CC BY-SA 3.0 esto exige: **acreditar al autor, enlazar la licencia e indicar los cambios**; las derivadas comparten la misma licencia (share-alike).
-- **Antes de usar en producción (pendiente formal):** re-verificar la licencia y la atribución en la página del archivo (la revisión puede cambiar) y publicar el crédito en un lugar visible o en el aviso legal de la app (p. ej. pantalla de créditos o `NOTICE` en el repo). Estado al carbonizar este documento: **fuente identificada y fichada; atribución visible aún no publicada**.
+- **Estado del crédito:** **publicado y visible** en el propio login (línea `.credito`, 9px, commit `87b5e01`) y fichado en este documento. Recomendación vigente: re-verificar la página del archivo periódicamente (las licencias pueden cambiar) y replicar el crédito en el aviso legal de la app si se redistribuye.
 - **Nota de alcance:** el mock aprobado (`.impeccable/mocks/decision/a11-fondo.html`) también usaba `fuego.jpg` para rellenar las letras; esa variante fue descartada. En el build, `fuego.jpg` se usa **solo** como imagen del fondo (`.fondo img`).
