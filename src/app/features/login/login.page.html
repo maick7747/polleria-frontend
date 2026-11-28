@@ -12,17 +12,19 @@
       </div>
     </div>
 
-    <div class="nombre" aria-label="FRATELLI'S">
+    <div class="nombre" role="img" aria-label="FRATELLI'S">
       @for (letra of letras; track $index) {
         <span
           class="nombre__letra"
           [class.nombre__ap]="letra === apostrofe"
-          [style.--i]="$index">{{ letra }}</span>
+          [style.--i]="$index"
+          aria-hidden="true">{{ letra }}</span>
       }
     </div>
 
-    <p class="claim">El pulso del turno,<br />en una sola pantalla.</p>
+    <h1 class="claim">El pulso del turno,<br />en una sola pantalla.</h1>
     <p class="direccion">Av. Ferrocarril N° 973 · El Tambo, Huancayo</p>
+    <p class="credito">Fondo: “Midsummer bonfire closeup” · Janne Karaste · Wikimedia Commons · CC BY-SA 3.0</p>
   </aside>
 
   <main class="lado-form">

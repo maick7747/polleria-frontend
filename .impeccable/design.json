@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T12:00:00-05:00",
+  "title": "Design System: Fratelli's Restaurante — Login (La Puerta del Turno)",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Rojo Fratelli's",
+        "canonical": "#e8262c",
+        "tonalRamp": [
+          "oklch(15% 0.05 27)",
+          "oklch(25% 0.11 27)",
+          "oklch(35% 0.16 27)",
+          "oklch(45% 0.19 27)",
+          "oklch(60% 0.21 27)",
+          "oklch(72% 0.17 27)",
+          "oklch(85% 0.09 27)",
+          "oklch(95% 0.03 27)"
+        ]
+      },
+      "brand-soft": {
+        "role": "primary",
+        "displayName": "Rosa Fratelli's (tinte)",
+        "canonical": "#fdebea",
+        "tonalRamp": [
+          "oklch(15% 0.05 27)",
+          "oklch(25% 0.11 27)",
+          "oklch(35% 0.16 27)",
+          "oklch(45% 0.19 27)",
+          "oklch(60% 0.21 27)",
+          "oklch(72% 0.17 27)",
+          "oklch(85% 0.09 27)",
+          "oklch(95% 0.03 27)"
+        ]
+      },
+      "brand-text": {
+        "role": "primary",
+        "displayName": "Rojo profundo (texto)",
+        "canonical": "#c41e23",
+        "tonalRamp": [
+          "oklch(13% 0.04 27)",
+          "oklch(22% 0.09 27)",
+          "oklch(31% 0.13 27)",
+          "oklch(40% 0.16 27)",
+          "oklch(48% 0.18 27)",
+          "oklch(62% 0.19 27)",
+          "oklch(80% 0.11 27)",
+          "oklch(93% 0.04 27)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#15151a",
+        "tonalRamp": [
+          "oklch(12% 0.008 285)",
+          "oklch(18% 0.01 285)",
+          "oklch(26% 0.012 285)",
+          "oklch(38% 0.012 285)",
+          "oklch(52% 0.012 285)",
+          "oklch(68% 0.01 285)",
+          "oklch(84% 0.008 285)",
+          "oklch(95% 0.005 285)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0 285)",
+          "oklch(30% 0 285)",
+          "oklch(45% 0 285)",
+          "oklch(60% 0 285)",
+          "oklch(75% 0 285)",
+          "oklch(87% 0 285)",
+          "oklch(94% 0 285)",
+          "oklch(100% 0 285)"
+        ]
+      },
+      "bg": {
+        "role": "neutral",
+        "displayName": "Fondo perla",
+        "canonical": "#f4f4f6",
+        "tonalRamp": [
+          "oklch(14% 0.006 285)",
+          "oklch(22% 0.008 285)",
+          "oklch(32% 0.009 285)",
+          "oklch(45% 0.01 285)",
+          "oklch(58% 0.01 285)",
+          "oklch(72% 0.009 285)",
+          "oklch(85% 0.008 285)",
+          "oklch(96.5% 0.004 285)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Borde",
+        "canonical": "#e7e7ec",
+        "tonalRamp": [
+          "oklch(16% 0.007 285)",
+          "oklch(24% 0.009 285)",
+          "oklch(34% 0.01 285)",
+          "oklch(47% 0.01 285)",
+          "oklch(60% 0.01 285)",
+          "oklch(74% 0.009 285)",
+          "oklch(86% 0.008 285)",
+          "oklch(93.5% 0.006 285)"
+        ]
+      },
+      "text-2": {
+        "role": "neutral",
+        "displayName": "Gris medio",
+        "canonical": "#7c7c88",
+        "tonalRamp": [
+          "oklch(13% 0.008 285)",
+          "oklch(20% 0.012 285)",
+          "oklch(30% 0.015 285)",
+          "oklch(40% 0.018 285)",
+          "oklch(52% 0.02 285)",
+          "oklch(66% 0.016 285)",
+          "oklch(82% 0.01 285)",
+          "oklch(94% 0.005 285)"
+        ]
+      },
+      "text-3": {
+        "role": "neutral",
+        "displayName": "Gris claro",
+        "canonical": "#a3a3ad",
+        "tonalRamp": [
+          "oklch(14% 0.007 285)",
+          "oklch(22% 0.01 285)",
+          "oklch(32% 0.012 285)",
+          "oklch(44% 0.014 285)",
+          "oklch(57% 0.014 285)",
+          "oklch(72% 0.012 285)",
+          "oklch(86% 0.008 285)",
+          "oklch(95% 0.004 285)"
+        ]
+      },
+      "danger": {
+        "role": "feedback",
+        "displayName": "Rojo de peligro",
+        "canonical": "#c41e23",
+        "tonalRamp": [
+          "oklch(14% 0.05 27)",
+          "oklch(22% 0.09 27)",
+          "oklch(30% 0.12 27)",
+          "oklch(39% 0.15 27)",
+          "oklch(48% 0.17 27)",
+          "oklch(62% 0.19 27)",
+          "oklch(80% 0.11 27)",
+          "oklch(93% 0.04 27)"
+        ]
+      },
+      "danger-soft": {
+        "role": "feedback",
+        "displayName": "Rojo suave (fondo de error)",
+        "canonical": "#fdebea",
+        "tonalRamp": [
+          "oklch(15% 0.05 27)",
+          "oklch(25% 0.11 27)",
+          "oklch(35% 0.16 27)",
+          "oklch(45% 0.19 27)",
+          "oklch(60% 0.21 27)",
+          "oklch(72% 0.17 27)",
+          "oklch(85% 0.09 27)",
+          "oklch(95% 0.03 27)"
+        ]
+      },
+      "warning": {
+        "role": "feedback",
+        "displayName": "Ámbar de aviso",
+        "canonical": "#b45309",
+        "tonalRamp": [
+          "oklch(16% 0.05 65)",
+          "oklch(26% 0.08 65)",
+          "oklch(35% 0.1 65)",
+          "oklch(44% 0.12 65)",
+          "oklch(53% 0.13 65)",
+          "oklch(67% 0.13 65)",
+          "oklch(82% 0.1 65)",
+          "oklch(94% 0.05 65)"
+        ]
+      },
+      "warning-soft": {
+        "role": "feedback",
+        "displayName": "Crema (fondo de aviso)",
+        "canonical": "#fef3e2",
+        "tonalRamp": [
+          "oklch(18% 0.03 85)",
+          "oklch(28% 0.05 85)",
+          "oklch(38% 0.07 85)",
+          "oklch(48% 0.09 85)",
+          "oklch(60% 0.1 85)",
+          "oklch(74% 0.09 85)",
+          "oklch(88% 0.06 85)",
+          "oklch(96.5% 0.025 85)"
+        ]
+      },
+      "barra-slate": {
+        "role": "neutral",
+        "displayName": "Pizarra de la barra (literal del artefacto)",
+        "canonical": "#1d1d24",
+        "tonalRamp": [
+          "oklch(13% 0.01 285)",
+          "oklch(17% 0.012 285)",
+          "oklch(23% 0.014 285)",
+          "oklch(32% 0.015 285)",
+          "oklch(45% 0.015 285)",
+          "oklch(62% 0.012 285)",
+          "oklch(80% 0.008 285)",
+          "oklch(94% 0.004 285)"
+        ]
+      },
+      "perno-black": {
+        "role": "neutral",
+        "displayName": "Perno negro (literal del artefacto)",
+        "canonical": "#0a0a0d",
+        "tonalRamp": [
+          "oklch(10% 0.006 285)",
+          "oklch(14% 0.008 285)",
+          "oklch(20% 0.01 285)",
+          "oklch(30% 0.012 285)",
+          "oklch(44% 0.012 285)",
+          "oklch(60% 0.01 285)",
+          "oklch(78% 0.008 285)",
+          "oklch(93% 0.004 285)"
+        ]
+      },
+      "dash-hairline": {
+        "role": "neutral",
+        "displayName": "Guion punteado del ticket (literal del artefacto)",
+        "canonical": "#c9c7c4",
+        "tonalRamp": [
+          "oklch(15% 0.008 75)",
+          "oklch(24% 0.01 75)",
+          "oklch(34% 0.012 75)",
+          "oklch(46% 0.012 75)",
+          "oklch(58% 0.012 75)",
+          "oklch(72% 0.01 75)",
+          "oklch(84% 0.008 75)",
+          "oklch(93% 0.005 75)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display (wordmark)",
+        "purpose": "El wordmark FRATELLI'S, una sola vez por pantalla; Poppins 800 escalando con container queries (min(138px, 15.5cqw), nowrap)."
+      },
+      "headline": {
+        "displayName": "Headline (tagline)",
+        "purpose": "La tagline del turno: \"El pulso del turno, en una sola pantalla.\" (Poppins 600, 22px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos dentro del ticket y nombre de marca en la fila superior (Poppins 600, 19px)."
+      },
+      "overline": {
+        "displayName": "Overline (cabecera del ticket)",
+        "purpose": "Cabecera impresa del ticket FRATELLI'S (Poppins 700, 14px, +0.04em)."
+      },
+      "label": {
+        "displayName": "Label (etiqueta impresa)",
+        "purpose": "Etiquetas de campos y metas en mayúsculas con tracking (Inter 700, 10px, +0.12em)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto de los inputs y cuerpo UI (Inter 500, 13px, line-height 1.45)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sombra-comanda",
+        "value": "0 34px 74px rgba(21, 21, 26, 0.3), 0 2px 8px rgba(21, 21, 26, 0.14)",
+        "purpose": "El colgado: caída larga ambiente + borde de contacto de la comanda sobre el fuego."
+      },
+      {
+        "name": "sombra-barra",
+        "value": "0 6px 16px rgba(21, 21, 26, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14)",
+        "purpose": "La barra de la rueda, con brillo superior de metal."
+      },
+      {
+        "name": "sombra-logo",
+        "value": "0 8px 22px rgba(232, 38, 44, 0.3)",
+        "purpose": "Halo rojo del tile de marca."
+      },
+      {
+        "name": "sombra-sello",
+        "value": "0 10px 26px rgba(232, 38, 44, 0.25)",
+        "purpose": "El sello TURNO flota sobre el borde del papel."
+      },
+      {
+        "name": "sh-panel (token app)",
+        "value": "0 1px 2px rgba(21, 21, 26, 0.04), 0 10px 30px rgba(21, 21, 26, 0.05)",
+        "purpose": "Vocabulario plano del resto del app (tokens v3); no se usa en el login."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-comun",
+        "value": "cubic-bezier(0.2, 0.7, 0.3, 1)",
+        "purpose": "Curva por defecto de las transiciones de estado (token --ease)."
+      },
+      {
+        "name": "dur-comun",
+        "value": "160ms",
+        "purpose": "Duración por defecto de las transiciones de estado (token --dur)."
+      },
+      {
+        "name": "nombre-cae",
+        "value": "1s cubic-bezier(0.2, 0.7, 0.3, 1.25) both; delay calc(var(--i) * 85ms)",
+        "purpose": "Caída con rebote del wordmark, letra a letra (sube desde -150px con giro -10°, squash en el 74%: scaleY 1.12 / scaleX 0.94)."
+      },
+      {
+        "name": "nombre-flota",
+        "value": "5.4s ease-in-out infinite; delay calc(var(--i) * -0.2s + 1.1s)",
+        "purpose": "Flotación en reposo del wordmark (±5px), desfasada por letra."
+      },
+      {
+        "name": "nombre-gira",
+        "value": "44s cubic-bezier(0.4, 0, 0.2, 1) infinite; delay calc(var(--i) * 3.2s + 4s)",
+        "purpose": "Giro ocasional por letra: rotateX(360°) con -8px de salto solo en el 1.2% del ciclo."
+      },
+      {
+        "name": "fondo-vivo",
+        "value": "34s ease-in-out infinite alternate; scale(1) → scale(1.09) translate(14px, -10px)",
+        "purpose": "Ken Burns del fondo de fuego."
+      },
+      {
+        "name": "rueda-balanza",
+        "value": "7s ease-in-out infinite; rotate(-0.9deg) → rotate(0.9deg), origin top center",
+        "purpose": "Balanceo del artefacto colgado (barra + comanda)."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) → animation: none !important en .fondo img, .nombre__letra y .rueda; letras a opacity: 1 / transform: none",
+        "purpose": "Apagado total del motion del mundo; toda animación nueva debe incluir su interruptor aquí."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "980px",
+        "purpose": "Bajo 980px la rejilla apila a 1fr (padding 40px 24px 32px, gap 8px); el wordmark toma 16cqw y el artefacto se adapta (barra min(330px, 88vw), comanda min(360px, 92vw))."
+      }
+    ],
+    "rasters": [
+      {
+        "name": "fuego.jpg",
+        "file": "public/fuego.jpg",
+        "source": "Recorte de \"Midsummer bonfire closeup.jpg\" — Wikimedia Commons, Featured Picture (Picture of the Day 30-04-2007)",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Midsummer_bonfire_closeup.jpg",
+        "author": "Janne Karaste — fotografía propia, 20-06-2003, hoguera de sanjuan en Mäntsälä, Finlandia (Canon PowerShot G3)",
+        "license": "Doble licencia: GFDL 1.2 o posterior y Creative Commons Attribution-Share Alike 3.0 Unported (CC BY-SA 3.0), según la página del archivo revisada el 2026-11-27",
+        "modifications": "Recorte + ajuste CSS saturate(1.25) brightness(1.04) + lavado de luz superpuesto (degradado 112°, opacidad 95% → 34%)",
+        "requirements": "CC BY-SA 3.0 exige acreditar al autor, enlazar la licencia e indicar los cambios; las derivadas comparten la misma licencia (share-alike). Antes de producción: re-verificar licencia/atribución en la página del archivo y publicar el crédito visible o en el aviso legal de la app.",
+        "status": "Fichada; atribución visible pendiente de publicar"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Comanda colgada (ticket de acceso)",
+      "kind": "card",
+      "refersTo": "comanda",
+      "description": "El formulario real dentro de un ticket troquelado que cuelga de una barra de rueda de cocina y se balancea; componente firma del login.",
+      "html": "<div class=\"ds-colgada\"><div class=\"ds-colgada__barra\" aria-hidden=\"true\"></div><form class=\"ds-colgada__comanda\"><div class=\"ds-colgada__cab\"><b>FRATELLI'S</b><span>COMANDA · N° 000231</span></div><h2>Ingresa al sistema</h2><p class=\"ds-colgada__sub\">Gestión integral · Turno vigente</p><label class=\"ds-colgada__campo\">USUARIO O CORREO<input type=\"text\" placeholder=\"maick o tu@fratellis.pe\"></label><label class=\"ds-colgada__campo\">CONTRASEÑA<input type=\"password\" placeholder=\"••••••••\"></label><button class=\"ds-colgada__btn\" type=\"button\">INGRESAR</button><div class=\"ds-colgada__sep\" aria-hidden=\"true\"></div><p class=\"ds-colgada__pie\">SOLO PERSONAL AUTORIZADO · RBAC MULTI-ROL</p><div class=\"ds-colgada__sello\" aria-hidden=\"true\"><b>TURNO</b><small>ACTIVO</small></div></form></div>",
+      "css": ".ds-colgada{display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:ds-balanza 7s ease-in-out infinite;font-family:var(--font-body,'Inter',system-ui,sans-serif)}\n@keyframes ds-balanza{0%,100%{transform:rotate(-0.9deg)}50%{transform:rotate(0.9deg)}}\n@media (prefers-reduced-motion:reduce){.ds-colgada{animation:none}}\n.ds-colgada__barra{width:330px;max-width:88vw;height:12px;border-radius:6px;background:linear-gradient(180deg,#3a3a44,#1d1d24);box-shadow:0 6px 16px rgba(21,21,26,.3),inset 0 1px 0 rgba(255,255,255,.14);position:relative;z-index:1}\n.ds-colgada__barra::before,.ds-colgada__barra::after{content:'';position:absolute;top:2px;width:8px;height:8px;border-radius:50%;background:#0a0a0d;border:1px solid #3a3a44}\n.ds-colgada__barra::before{left:74px}\n.ds-colgada__barra::after{right:74px}\n.ds-colgada__comanda{width:360px;max-width:92vw;margin-top:-4px;padding:32px 30px 20px;position:relative;display:flex;flex-direction:column;background:var(--c-white,#fff);color:var(--c-ink,#15151a);border-radius:0 0 12px 12px;border:1px solid var(--c-border,#e7e7ec);border-top:0;box-shadow:0 34px 74px rgba(21,21,26,.3),0 2px 8px rgba(21,21,26,.14);transform:rotate(-1deg)}\n.ds-colgada__comanda::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--c-bg,#f4f4f6) 5px,transparent 5px);background-size:14px 8px}\n.ds-colgada__cab{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--c-ink,#15151a);padding-bottom:10px}\n.ds-colgada__cab b{font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:14px;font-weight:700;letter-spacing:.04em}\n.ds-colgada__cab span{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--c-danger,#c41e23)}\n.ds-colgada__comanda h2{font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:19px;font-weight:600;margin:15px 0 2px}\n.ds-colgada__sub{font-size:10.5px;color:var(--c-text-3,#a3a3ad);margin-bottom:13px}\n.ds-colgada__campo{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--c-text-2,#7c7c88);margin-bottom:14px}\n.ds-colgada__campo input{height:38px;border:0;border-bottom:2px dashed #c9c7c4;background:transparent;padding:0 2px;font-size:13px;font-weight:500;color:var(--c-ink,#15151a);outline:none;transition:border-color 160ms cubic-bezier(.2,.7,.3,1)}\n.ds-colgada__campo input::placeholder{color:var(--c-text-3,#a3a3ad);font-weight:400}\n.ds-colgada__campo input:focus{border-bottom-color:var(--c-brand,#e8262c);border-bottom-style:solid}\n.ds-colgada__campo input:focus-visible{outline:3px solid rgba(232,38,44,.35);outline-offset:2px}\n.ds-colgada__btn{width:100%;height:44px;border:0;border-radius:10px;background:var(--c-ink,#15151a);color:var(--c-white,#fff);font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;margin-top:6px;transition:filter 160ms cubic-bezier(.2,.7,.3,1)}\n.ds-colgada__btn:hover{filter:brightness(1.15)}\n.ds-colgada__btn:active{transform:translateY(1px)}\n.ds-colgada__btn:focus-visible{outline:3px solid rgba(232,38,44,.35);outline-offset:2px}\n.ds-colgada__sep{border-top:2px dashed #c9c7c4;margin:15px 0 9px}\n.ds-colgada__pie{font-size:9.5px;letter-spacing:.08em;color:var(--c-text-3,#a3a3ad);text-align:center}\n.ds-colgada__sello{position:absolute;right:-24px;bottom:34px;width:84px;height:84px;border-radius:50%;border:3px solid var(--c-brand,#e8262c);color:var(--c-brand,#e8262c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transform:rotate(-12deg);background:rgba(255,255,255,.72);box-shadow:0 10px 26px rgba(232,38,44,.25)}\n.ds-colgada__sello b{font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:12.5px;letter-spacing:.1em}\n.ds-colgada__sello small{font-size:8px;letter-spacing:.2em;font-weight:700}"
+    },
+    {
+      "name": "Wordmark FRATELLI'S",
+      "kind": "custom",
+      "refersTo": "marca-tile",
+      "description": "El nombre en tinta sólida (Poppins 800) con caída-rebote letra a letra, flotación y giro ocasional; solo el apóstrofe es rojo con brasa. Escala con container queries y nunca se parte en líneas.",
+      "html": "<div class=\"ds-wordmark\" aria-label=\"FRATELLI'S\"><span style=\"--i:0\">F</span><span style=\"--i:1\">R</span><span style=\"--i:2\">A</span><span style=\"--i:3\">T</span><span style=\"--i:4\">E</span><span style=\"--i:5\">L</span><span style=\"--i:6\">L</span><span style=\"--i:7\">I</span><span class=\"ds-wordmark__ap\" style=\"--i:8\">'</span><span style=\"--i:9\">S</span></div>",
+      "css": ".ds-wordmark{container-type:inline-size;display:flex;flex-wrap:nowrap;white-space:nowrap;font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-weight:800;font-size:min(138px,15.5cqw);line-height:.95;letter-spacing:-.043em;color:var(--c-ink,#15151a)}\n.ds-wordmark span{display:inline-block;transform-origin:bottom center;animation:ds-cae 1s cubic-bezier(.2,.7,.3,1.25) both,ds-flota 5.4s ease-in-out infinite,ds-gira 44s cubic-bezier(.4,0,.2,1) infinite;animation-delay:calc(var(--i)*85ms),calc(var(--i)*-.2s + 1.1s),calc(var(--i)*3.2s + 4s)}\n@keyframes ds-cae{0%{transform:translateY(-150px) rotate(-10deg);opacity:0}55%{opacity:1}74%{transform:translateY(0) rotate(0) scaleY(1.12) scaleX(.94)}100%{transform:translateY(0) rotate(0) scale(1);opacity:1}}\n@keyframes ds-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}\n@keyframes ds-gira{0%,2.4%,100%{transform:translateY(0) rotateX(0)}1.2%{transform:translateY(-8px) rotateX(360deg)}}\n.ds-wordmark__ap{color:var(--c-brand,#e8262c);filter:drop-shadow(0 0 22px rgba(232,38,44,.5))}\n@media (prefers-reduced-motion:reduce){.ds-wordmark span{animation:none;opacity:1;transform:none}}"
+    },
+    {
+      "name": "Botón INGRESAR",
+      "kind": "button",
+      "refersTo": "btn-primary",
+      "description": "Botón primario en tinta con texto Poppins 700; carga = texto INGRESANDO… + disabled con cursor wait.",
+      "html": "<div style=\"width:320px;display:grid;gap:8px\"><button class=\"ds-btn-primary\" type=\"button\">INGRESAR</button><button class=\"ds-btn-primary\" type=\"button\" disabled>INGRESANDO…</button></div>",
+      "css": ".ds-btn-primary{width:100%;height:44px;border:0;border-radius:10px;background:var(--c-ink,#15151a);color:var(--c-white,#fff);font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:13px;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:filter 160ms cubic-bezier(.2,.7,.3,1)}\n.ds-btn-primary:hover:not(:disabled){filter:brightness(1.15)}\n.ds-btn-primary:active:not(:disabled){transform:translateY(1px)}\n.ds-btn-primary:disabled{opacity:.65;cursor:wait}\n.ds-btn-primary:focus-visible{outline:3px solid rgba(232,38,44,.35);outline-offset:2px}"
+    },
+    {
+      "name": "Campo de comanda",
+      "kind": "input",
+      "refersTo": "campo",
+      "description": "Input sin caja: solo borde inferior punteado de ticket que se vuelve sólido rojo al enfocar.",
+      "html": "<div style=\"width:300px\"><label class=\"ds-campo\">CONTRASEÑA<input type=\"password\" placeholder=\"••••••••\"></label></div>",
+      "css": ".ds-campo{display:flex;flex-direction:column;gap:5px;font-family:var(--font-body,'Inter',system-ui,sans-serif);font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--c-text-2,#7c7c88)}\n.ds-campo input{height:38px;border:0;border-bottom:2px dashed #c9c7c4;background:transparent;padding:0 2px;font-size:13px;font-weight:500;color:var(--c-ink,#15151a);outline:none;transition:border-color 160ms cubic-bezier(.2,.7,.3,1)}\n.ds-campo input::placeholder{color:var(--c-text-3,#a3a3ad);font-weight:400}\n.ds-campo input:focus{border-bottom-color:var(--c-brand,#e8262c);border-bottom-style:solid}\n.ds-campo input:focus-visible{outline:3px solid rgba(232,38,44,.35);outline-offset:2px}"
+    },
+    {
+      "name": "Sello TURNO ACTIVO",
+      "kind": "custom",
+      "refersTo": "sello",
+      "description": "Sello circular rojo rotado -12°, montado a caballo del borde del papel; decorativo (aria-hidden).",
+      "html": "<div style=\"position:relative;width:200px;height:160px\"><div class=\"ds-sello\" style=\"position:absolute;right:-24px;bottom:34px\"><b>TURNO</b><small>ACTIVO</small></div></div>",
+      "css": ".ds-sello{width:84px;height:84px;border-radius:50%;border:3px solid var(--c-brand,#e8262c);color:var(--c-brand,#e8262c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transform:rotate(-12deg);background:rgba(255,255,255,.72);box-shadow:0 10px 26px rgba(232,38,44,.25);font-family:var(--font-body,'Inter',system-ui,sans-serif)}\n.ds-sello b{font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:12.5px;letter-spacing:.1em}\n.ds-sello small{font-size:8px;letter-spacing:.2em;font-weight:700}"
+    },
+    {
+      "name": "Tile de marca",
+      "kind": "custom",
+      "refersTo": "marca-tile",
+      "description": "Fila de marca: tile rojo con F blanca (48px, radio 14px, halo rojo) + nombre y meta del negocio.",
+      "html": "<div class=\"ds-marca\"><span class=\"ds-marca__logo\">F</span><div class=\"ds-marca__txt\"><b>Fratelli's</b><small>RESTAURANTE · EL TAMBO, HUANCAYO</small></div></div>",
+      "css": ".ds-marca{display:flex;align-items:center;gap:14px;font-family:var(--font-body,'Inter',system-ui,sans-serif)}\n.ds-marca__logo{width:48px;height:48px;border-radius:14px;background:var(--c-brand,#e8262c);color:var(--c-white,#fff);display:flex;align-items:center;justify-content:center;font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:21px;font-weight:700;box-shadow:0 8px 22px rgba(232,38,44,.3)}\n.ds-marca__txt b{font-family:var(--font-display,'Poppins',system-ui,sans-serif);font-size:19px;font-weight:600;color:var(--c-ink,#15151a)}\n.ds-marca__txt small{display:block;margin-top:2px;font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--c-text-2,#7c7c88)}"
+    },
+    {
+      "name": "Accesos demo (chips)",
+      "kind": "chip",
+      "refersTo": "chip-demo",
+      "description": "Chips píldora para autocompletar accesos de prueba; solo visibles en modo memoria (USE_API=false).",
+      "html": "<div class=\"ds-demo\"><span>Accesos de prueba</span><div class=\"ds-demo__lista\"><button type=\"button\">Dueño/Admin</button><button type=\"button\">Mozo + Cajero</button><button type=\"button\">Cocinero</button></div></div>",
+      "css": ".ds-demo{display:flex;flex-direction:column;gap:8px;font-family:var(--font-body,'Inter',system-ui,sans-serif)}\n.ds-demo>span{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c-text-3,#a3a3ad)}\n.ds-demo__lista{display:flex;flex-wrap:wrap;gap:6px}\n.ds-demo__lista button{border:1px solid var(--c-border,#e7e7ec);background:var(--c-white,#fff);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:500;color:var(--c-text-2,#7c7c88);cursor:pointer;transition:border-color 160ms cubic-bezier(.2,.7,.3,1),color 160ms cubic-bezier(.2,.7,.3,1),background 160ms cubic-bezier(.2,.7,.3,1)}\n.ds-demo__lista button:hover{border-color:var(--c-brand,#e8262c);background:var(--c-brand-soft,#fdebea);color:var(--c-brand-text,#c41e23)}\n.ds-demo__lista button:focus-visible{outline:3px solid rgba(232,38,44,.35);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "La Puerta del Turno",
+    "overview": "El login de Fratelli's no es una caja genérica centrada: es un artefacto del negocio colgado sobre el fuego de la cocina. Quien entra entiende que está abriendo un turno real de la pollería — escribe su credencial en una comanda perforada que cuelga de una rueda de cocina, sobre una hoguera que nunca se apaga. El sistema niega deliberadamente el split con panel degradado que este rubro siempre copia: la marca vive a la izquierda a sangre sobre el fuego lavado, y el formulario vive dentro del ticket, a la derecha.\n\nLa composición es asimétrica y de una sola toma: escenario 1fr / 440px (padding 56/72/44 px) donde la izquierda (56%) carga identidad — marca, wordmark FRATELLI'S que cae letra a letra, tagline, dirección — y la derecha carga el artefacto colgado (barra de rueda + comanda blanca con sello). El fondo fotográfico aporta el calor y la profundidad; el lavado de luz asimétrico (degradado 112°, opacidad 95%→34%) garantiza que el texto de la izquierda se lea siempre. Todo lo demás es tinta y papel: #15151A sobre blanco, con el rojo reservado a acentos pequeños.",
+    "keyCharacteristics": [
+      "Artefacto colgado como forma dominante: comanda troquelada (borde superior dentado, cuadrado) que se balancea ±0.9° cada 7 s sobre una barra de rueda.",
+      "Fondo de hoguera real a sangre con Ken Burns de 34 s + lavado de luz asimétrico 95%→34%.",
+      "Wordmark en tinta sólida #15151A (Poppins 800) con caída-rebote letra a letra; solo el apóstrofe es rojo (con brasa).",
+      "El rojo de marca aparece en ≤4 puntos por pantalla: apóstrofe, correlativo COMANDA, sello TURNO y línea de focus.",
+      "Motion con carácter físico (caída, flotación, giro ocasional, balanceo) y apagado completo bajo prefers-reduced-motion.",
+      "Escala base tokens v3: Poppins (display) / Inter (UI), radios 8–20 px, sombras que venden el colgado."
+    ],
+    "rules": [
+      {
+        "name": "La Regla del Apóstrofe",
+        "body": "El rojo de marca vive en ≤4 lugares por pantalla: apóstrofe, correlativo, sello y focus. Su rareza es el punto — si un nuevo elemento quiere rojo, debe justificarlo como marca, no como decoración.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Fuego Lavado",
+        "body": "Todo fondo fotográfico lleva el lavado asimétrico (linear-gradient 112°, rgba(244,244,246,.95) 0% → .9 32% → .6 68% → .34 100%). El fuego da la atmósfera; el lavado da el contraste. El lado del artefacto (derecha) es donde la foto respira (opacidad baja); el lado del texto nunca baja de ~90%.",
+        "section": "colors"
+      },
+      {
+        "name": "La Regla del Peso 800",
+        "body": "El wordmark es el único texto en 800. Nada más en el sistema supera 700 — el peso gordo es propiedad del nombre.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla de la Etiqueta Impresa",
+        "body": "Los campos se etiquetan como en un ticket: Inter 700, 10px, +0.12em, mayúsculas. No se \"hablan\", se imprimen.",
+        "section": "typography"
+      },
+      {
+        "name": "La Regla del Artefacto Colgado",
+        "body": "Las sombras del login cuentan una historia física (algo pesa y cuelga); no son decoración. Un elemento nuevo sobre el fuego necesita su sombra de caída + contacto o no cuelga.",
+        "section": "elevation"
+      },
+      {
+        "name": "La Regla del Troquel",
+        "body": "La comanda cuelga: su borde superior es cuadrado y dentado, y no se separa de la barra. Un ticket que se redondee arriba o flote solo deja de ser un ticket.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do consumir solo los tokens v3 (--c-brand, --c-ink, --c-white, --c-bg, --c-border, --c-text-2/3, --font-display/body, --dur, --ease); los literales del artefacto (barra #3A3A44→#1D1D24, perno #0A0A0D, guion #C9C7C4) viven únicamente en la rueda/comanda.",
+      "Do mantener el lavado de luz en cualquier fondo fotográfico (112°, 95%→34%) — sin él, el texto sobre el fuego no es legible.",
+      "Do respetar la composición de primera vista: identidad a la izquierda (columna fluida), artefacto colgado a la derecha (440px fija), target 1440×900, stack en ≤980px.",
+      "Do comunicar la carga con el swap de texto del botón (INGRESAR → INGRESANDO…) + aviso ámbar a los 5 s; y el error con banner rojo role=\"alert\".",
+      "Do apagar todo motion bajo prefers-reduced-motion y dejar las letras en su estado final."
+    ],
+    "donts": [
+      "Don't rellenar las letras del wordmark con la textura del fuego (background-clip: text): la decisión aprobada es tinta sólida #15151A; solo el apóstrofe lleva rojo.",
+      "Don't redondear el borde superior de la comanda ni despegarla de la barra — cuelga, y el troquelado es parte del concepto.",
+      "Don't usar el rojo de marca como relleno de áreas grandes (el botón es tinta); el rojo es acento de ≤4 puntos por pantalla.",
+      "Don't centrar el formulario como tarjeta genérica flotante: el artefacto vive colgado, descentrado a la derecha, sobre el fuego.",
+      "Don't animar nada nuevo sin su interruptor en la media query de movimiento reducido."
+    ]
+  }
+}
